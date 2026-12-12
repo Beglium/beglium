@@ -1,0 +1,576 @@
+/* Beglium: the sky above Beglium, where every participant is a bowler hat.
+ *
+ * Storage: with data-api="/api/participants" on <body> the page talks to the
+ * server function in functions/api/participants.js (GET list, POST new hat,
+ * DELETE own hat with the token returned by POST). Without data-api it keeps
+ * participants in the browser only (localStorage), for testing.
+ *
+ * Demo view: add ?demo to the URL. The page then draws 400 made-up hats and
+ * clearly says they are not real participants.
+ */
+(function () {
+  'use strict';
+
+  const LANG = (document.documentElement.lang || 'nl').slice(0, 2);
+
+  const ROLES = {
+    public_sector:      { color: '#111111', nl: 'Ambtenaar / overheid', fr: 'Fonctionnaire / service public', de: 'Öffentlicher Dienst' },
+    employee:     { color: '#d7262b', nl: 'Werknemer',            fr: 'Salarié·e',                     de: 'Arbeitnehmer' },
+    employer:     { color: '#f6c700', nl: 'Werkgever',            fr: 'Employeur',                     de: 'Arbeitgeber' },
+    self_employed:  { color: '#2f6db5', nl: 'Zelfstandige',         fr: 'Indépendant·e',                 de: 'Selbstständige' },
+    student:       { color: '#2e8b57', nl: 'Student',              fr: 'Étudiant·e',                    de: 'Studierende' },
+    retired: { color: '#8a5a9e', nl: 'Gepensioneerd',        fr: 'Pensionné·e',                   de: 'Rentner' },
+    other:        { color: '#8c8c8c', nl: 'Andere burger',        fr: 'Autre citoyen·ne',              de: 'Andere Bürger' }
+  };
+
+  const FLAG = ['#111111', '#f6c700', '#d7262b'];
+
+  const REGIONS = {
+    antwerp: { nl: 'Antwerpen',       fr: 'Anvers',              de: 'Antwerpen' },
+    limburg: { nl: 'Limburg',         fr: 'Limbourg',            de: 'Limburg' },
+    east_flanders: { nl: 'Oost-Vlaanderen', fr: 'Flandre-Orientale',   de: 'Ostflandern' },
+    west_flanders: { nl: 'West-Vlaanderen', fr: 'Flandre-Occidentale', de: 'Westflandern' },
+    flemish_brabant: { nl: 'Vlaams-Brabant',  fr: 'Brabant flamand',     de: 'Flämisch-Brabant' },
+    brussels: { nl: 'Brussel',         fr: 'Bruxelles',           de: 'Brüssel' },
+    walloon_brabant: { nl: 'Waals-Brabant',   fr: 'Brabant wallon',      de: 'Wallonisch-Brabant' },
+    hainaut: { nl: 'Henegouwen',      fr: 'Hainaut',             de: 'Hennegau' },
+    liege: { nl: 'Luik',            fr: 'Liège',               de: 'Lüttich' },
+    luxembourg: { nl: 'Luxemburg',       fr: 'Luxembourg',          de: 'Luxemburg' },
+    namur: { nl: 'Namen',           fr: 'Namur',               de: 'Namur' },
+    east_belgium: { nl: 'Oostkantons',     fr: 'Cantons de l\'Est',   de: 'Ostbelgien' },
+    abroad: { nl: 'Buitenland',      fr: 'Étranger',            de: 'Ausland' }
+  };
+
+  const T = {
+    nl: {
+      count: n => n + (n === 1 ? ' hoed in de lucht' : ' hoeden in de lucht'),
+      split: (r, g) => 'uit ' + r + (r === 1 ? ' rol' : ' verschillende rollen') + ' en ' + g + (g === 1 ? ' regio' : " regio's") + '. Samen één vlag.',
+      empty: 'Nog geen hoeden. Wees de eerste.',
+      demo: 'Voorbeeld: geen echte deelnemers',
+      anon: 'Anoniem', you: 'jij',
+      pickRole: 'Kies je rol', pickRegion: 'Kies je regio',
+      needRole: 'Kies eerst je rol en je regio.',
+      needConsent: 'Vink eerst het vakje aan, anders kunnen we je hoed niet tonen.',
+      thanks: 'Welkom in de lucht. Jouw hoed zweeft nu mee.',
+      already: 'Je hoed zweeft al in de lucht.',
+      error: 'Er ging iets mis. Probeer het later opnieuw.',
+      copied: 'Link gekopieerd.',
+      remove: 'Haal mijn hoed uit de lucht',
+      removed: 'Je hoed is weg. Je bent altijd welkom terug.',
+      tooMany: 'Vanop deze verbinding zijn vandaag al genoeg hoeden gezet. Probeer morgen opnieuw.',
+      badName: 'Gebruik in je voornaam alleen letters.',
+      botCheck: 'De robotcontrole lukte niet. Probeer het opnieuw.',
+      yes: 'Ja', no: 'Nee',
+      answers: n => n + (n === 1 ? ' antwoord' : ' antwoorden'),
+      few: n => 'nog te weinig antwoorden (' + n + ')',
+      pickRegionOpt: 'Zeg ik liever niet',
+      thanksVote: 'Bedankt. Je antwoord telt mee.',
+      alreadyVote: 'Je hebt al geantwoord vanop dit toestel.',
+      retract: 'Mijn antwoord intrekken',
+      retracted: 'Je antwoord is ingetrokken.',
+      showResults: 'Toon de resultaten zonder te antwoorden',
+      groups: { flanders: 'Vlaanderen', wallonia: 'Wallonië', brussels: 'Brussel', east_belgium: 'Oostbelgië', abroad: 'Buitenland' }
+    },
+    fr: {
+      count: n => n + (n === 1 ? ' chapeau dans le ciel' : ' chapeaux dans le ciel'),
+      split: (r, g) => 'de ' + r + (r === 1 ? ' rôle' : ' rôles différents') + ' et ' + g + (g === 1 ? ' région' : ' régions') + '. Ensemble, un seul drapeau.',
+      empty: 'Pas encore de chapeaux. Soyez le premier.',
+      demo: 'Exemple : pas de vrais participants',
+      anon: 'Anonyme', you: 'vous',
+      pickRole: 'Votre rôle', pickRegion: 'Votre région',
+      needRole: 'Choisissez d\'abord votre rôle et votre région.',
+      needConsent: 'Cochez d\'abord la case, sinon nous ne pouvons pas afficher votre chapeau.',
+      thanks: 'Bienvenue dans le ciel. Votre chapeau flotte avec les autres.',
+      already: 'Votre chapeau flotte déjà dans le ciel.',
+      error: 'Un problème est survenu. Réessayez plus tard.',
+      copied: 'Lien copié.',
+      remove: 'Retirer mon chapeau du ciel',
+      removed: 'Votre chapeau a été retiré. Vous êtes toujours le bienvenu.',
+      tooMany: 'Assez de chapeaux ont déjà été posés depuis cette connexion aujourd\'hui. Réessayez demain.',
+      badName: 'Utilisez uniquement des lettres dans votre prénom.',
+      botCheck: 'La vérification anti-robot a échoué. Réessayez.',
+      yes: 'Oui', no: 'Non',
+      answers: n => n + (n === 1 ? ' réponse' : ' réponses'),
+      few: n => 'pas encore assez de réponses (' + n + ')',
+      pickRegionOpt: 'Je préfère ne pas le dire',
+      thanksVote: 'Merci. Votre réponse est comptée.',
+      alreadyVote: 'Vous avez déjà répondu depuis cet appareil.',
+      retract: 'Retirer ma réponse',
+      retracted: 'Votre réponse a été retirée.',
+      showResults: 'Voir les résultats sans répondre',
+      groups: { flanders: 'Flandre', wallonia: 'Wallonie', brussels: 'Bruxelles', east_belgium: 'Cantons de l\'Est', abroad: 'Étranger' }
+    },
+    de: {
+      count: n => n + (n === 1 ? ' Hut am Himmel' : ' Hüte am Himmel'),
+      split: (r, g) => 'aus ' + r + (r === 1 ? ' Rolle' : ' verschiedenen Rollen') + ' und ' + g + (g === 1 ? ' Region' : ' Regionen') + '. Zusammen eine Flagge.',
+      empty: 'Noch keine Hüte. Seien Sie der Erste.',
+      demo: 'Beispiel: keine echten Teilnehmer',
+      anon: 'Anonym', you: 'Sie',
+      pickRole: 'Ihre Rolle', pickRegion: 'Ihre Region',
+      needRole: 'Wählen Sie zuerst Ihre Rolle und Ihre Region.',
+      needConsent: 'Bitte zuerst das Kästchen ankreuzen, sonst können wir Ihren Hut nicht zeigen.',
+      thanks: 'Willkommen am Himmel. Ihr Hut schwebt jetzt mit.',
+      already: 'Ihr Hut schwebt schon am Himmel.',
+      error: 'Etwas ist schiefgelaufen. Bitte später erneut versuchen.',
+      copied: 'Link kopiert.',
+      remove: 'Meinen Hut vom Himmel holen',
+      removed: 'Ihr Hut ist weg. Sie sind jederzeit wieder willkommen.',
+      tooMany: 'Von dieser Verbindung wurden heute schon genug Hüte gesetzt. Bitte morgen erneut versuchen.',
+      badName: 'Bitte im Vornamen nur Buchstaben verwenden.',
+      botCheck: 'Die Roboterprüfung ist fehlgeschlagen. Bitte erneut versuchen.',
+      yes: 'Ja', no: 'Nein',
+      answers: n => n + (n === 1 ? ' Antwort' : ' Antworten'),
+      few: n => 'noch zu wenige Antworten (' + n + ')',
+      pickRegionOpt: 'Möchte ich nicht sagen',
+      thanksVote: 'Danke. Ihre Antwort zählt.',
+      alreadyVote: 'Sie haben auf diesem Gerät schon geantwortet.',
+      retract: 'Meine Antwort zurückziehen',
+      retracted: 'Ihre Antwort wurde zurückgezogen.',
+      showResults: 'Ergebnisse ohne Antwort anzeigen',
+      groups: { flanders: 'Flandern', wallonia: 'Wallonien', brussels: 'Brüssel', east_belgium: 'Ostbelgien', abroad: 'Ausland' }
+    }
+  }[LANG] || null;
+
+  if (!T) return;
+
+  /* ---------- storage ---------- */
+  const API = document.body.dataset.api || '';
+  const LS_KEY = 'beglium.participants';
+  const ME_KEY = 'beglium.me';
+  const TOKEN_KEY = 'beglium.token';
+  const MINE_KEY = 'beglium.mine';
+
+  async function failure(r) {
+    let code = 'error';
+    try { code = (await r.json()).error || code; } catch (e) { /* not JSON */ }
+    const err = new Error(code); err.status = r.status; err.code = code; return err;
+  }
+
+  const Store = {
+    async list() {
+      if (API) { const r = await fetch(API); if (!r.ok) throw await failure(r); return r.json(); }
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; }
+    },
+    async add(p) {
+      if (API) {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ consent: true }, p)) });
+        if (!r.ok) throw await failure(r);
+        return r.json();
+      }
+      const all = await Store.list();
+      const saved = Object.assign({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: Date.now(), deleteToken: 'local' }, p);
+      all.push(saved);
+      localStorage.setItem(LS_KEY, JSON.stringify(all));
+      return saved;
+    },
+    async remove(id, token) {
+      if (API) {
+        const r = await fetch(API, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, token }) });
+        if (!r.ok && r.status !== 404) throw await failure(r);
+        return;
+      }
+      const all = (await Store.list()).filter(p => p.id !== id);
+      localStorage.setItem(LS_KEY, JSON.stringify(all));
+    }
+  };
+
+  /* ---------- helpers ---------- */
+  function hash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    return h1 >>> 0;
+  }
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const DEMO = /[?&]demo\b/.test(location.search);
+  function demoData(n) {
+    const r = rng(1830);
+    const roles = Object.keys(ROLES), weights = [22, 30, 12, 12, 9, 9, 6];
+    const regions = Object.keys(REGIONS);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      let x = r() * 100, role = roles[0];
+      for (let k = 0; k < roles.length; k++) { x -= weights[k]; if (x <= 0) { role = roles[k]; break; } }
+      out.push({ id: 'demo' + i, role, region: regions[Math.floor(r() * regions.length)] });
+    }
+    return out;
+  }
+
+  /* ---------- bot check (Turnstile) ----------
+   * Enabled once <body data-turnstile-sitekey="..."> is filled in. Usually
+   * invisible; only when in doubt does the visitor get one click to make. */
+  const SITEKEY = document.body.dataset.turnstileSitekey || '';
+  function addTurnstile(form, beforeEl) {
+    if (!SITEKEY) return;
+    if (!document.getElementById('cf-turnstile-js')) {
+      const s = document.createElement('script');
+      s.id = 'cf-turnstile-js'; s.async = true; s.defer = true;
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      document.head.appendChild(s);
+    }
+    const d = document.createElement('div');
+    d.className = 'cf-turnstile';
+    d.dataset.sitekey = SITEKEY;
+    d.dataset.appearance = 'interaction-only';
+    d.dataset.language = LANG;
+    d.style.margin = '0 0 12px';
+    beforeEl.before(d);
+  }
+  function turnstileToken(form) {
+    const i = form.querySelector('[name="cf-turnstile-response"]');
+    return i ? i.value : '';
+  }
+  function turnstileReset(form) {
+    const d = form.querySelector('.cf-turnstile');
+    if (d && window.turnstile) try { window.turnstile.reset(d); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- citizen poll ---------- */
+  (function poll() {
+    const form = document.getElementById('poll-form');
+    const out = document.getElementById('poll-results');
+    if (!form || !out) return;
+    const POLL_API = document.body.dataset.pollApi || '';
+    const VOTE_KEY = 'beglium.vote.sire-brake-in-law'; // one key per question
+    const msg = form.querySelector('.formmsg');
+    const regSel = form.querySelector('[name=region]');
+    regSel.add(new Option(T.pickRegionOpt, ''));
+    Object.keys(REGIONS).forEach(k => regSel.add(new Option(REGIONS[k][LANG], k)));
+    addTurnstile(form, form.querySelector('.answers'));
+
+    const MIN_N = 20; // smaller groups are not shown as a percentage
+    let data = null;
+
+    function bar(yes, no) {
+      const n = yes + no, pct = n ? Math.round(100 * yes / n) : 0;
+      const wrap = document.createElement('div'); wrap.className = 'pbar';
+      const y = document.createElement('i'); y.className = 'y'; y.style.width = pct + '%';
+      wrap.appendChild(y);
+      return [wrap, pct];
+    }
+
+    function render() {
+      if (!data) return;
+      out.innerHTML = '';
+      const head = document.createElement('div'); head.className = 'ptotal';
+      const [b, pct] = bar(data.yes, data.no);
+      const lbl = document.createElement('p');
+      lbl.textContent = data.total
+        ? T.yes + ' ' + pct + '% · ' + T.no + ' ' + (100 - pct) + '% · ' + T.answers(data.total)
+        : T.answers(0);
+      head.append(lbl, b); out.appendChild(head);
+      const rows = document.createElement('div'); rows.className = 'pgroups';
+      ['flanders', 'wallonia', 'brussels', 'east_belgium', 'abroad'].forEach(g => {
+        const gd = data.groups[g] || { yes: 0, no: 0 }, n = gd.yes + gd.no;
+        const row = document.createElement('div'); row.className = 'prow';
+        const name = document.createElement('span'); name.textContent = T.groups[g];
+        const val = document.createElement('span'); val.className = 'pval';
+        if (n >= MIN_N) {
+          const [gb, gp] = bar(gd.yes, gd.no);
+          val.textContent = T.yes + ' ' + gp + '% · ' + n;
+          row.append(name, gb, val);
+        } else {
+          val.textContent = T.few(n);
+          const empty = document.createElement('div'); empty.className = 'pbar empty';
+          row.append(name, empty, val);
+        }
+        rows.appendChild(row);
+      });
+      out.appendChild(rows);
+      out.hidden = false;
+      showLink.hidden = true;
+    }
+
+    async function load() {
+      if (DEMO) {
+        data = { total: 1268, yes: 802, no: 466, groups: { flanders: { yes: 431, no: 251 }, wallonia: { yes: 238, no: 140 }, brussels: { yes: 104, no: 58 }, east_belgium: { yes: 12, no: 6 }, abroad: { yes: 17, no: 11 } } };
+        const d = document.createElement('p'); d.className = 'demo-inline'; d.textContent = T.demo;
+        out.before(d);
+        return;
+      }
+      if (!POLL_API) return;
+      try { const r = await fetch(POLL_API); if (r.ok) data = await r.json(); } catch (e) { /* offline */ }
+    }
+
+    const showLink = document.createElement('button');
+    showLink.type = 'button'; showLink.className = 'linkish'; showLink.textContent = T.showResults;
+    showLink.addEventListener('click', render);
+    form.after(showLink);
+
+    const retract = document.createElement('button');
+    retract.type = 'button'; retract.className = 'linkish'; retract.textContent = T.retract; retract.hidden = true;
+    msg.after(retract);
+
+    function mine() { try { return JSON.parse(localStorage.getItem(VOTE_KEY) || 'null'); } catch (e) { return null; } }
+
+    retract.addEventListener('click', async () => {
+      const v = mine(); if (!v) return;
+      try {
+        if (POLL_API && !DEMO) {
+          const r = await fetch(POLL_API, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: v.id, token: v.token }) });
+          if (!r.ok && r.status !== 404) throw new Error(r.status);
+        }
+        if (data) { data[v.answer]--; data.total--; const g = v.group || 'unknown'; if (data.groups[g]) data.groups[g][v.answer]--; }
+        localStorage.removeItem(VOTE_KEY);
+        retract.hidden = true; msg.textContent = T.retracted; render();
+      } catch (e) { msg.textContent = T.error; }
+    });
+
+    const GROUP = { antwerp: 'flanders', limburg: 'flanders', east_flanders: 'flanders', west_flanders: 'flanders', flemish_brabant: 'flanders', walloon_brabant: 'wallonia', hainaut: 'wallonia', liege: 'wallonia', luxembourg: 'wallonia', namur: 'wallonia', brussels: 'brussels', east_belgium: 'east_belgium', abroad: 'abroad' };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const answer = e.submitter && e.submitter.value;
+      if (answer !== 'yes' && answer !== 'no') return;
+      if (mine()) { msg.textContent = T.alreadyVote; render(); return; }
+      const region = regSel.value;
+      try {
+        let saved = { id: 'demo', deleteToken: '' };
+        if (POLL_API && !DEMO) {
+          const r = await fetch(POLL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answer, region, turnstile: turnstileToken(form) }) });
+          if (!r.ok) { const err = await failure(r); turnstileReset(form); throw err; }
+          saved = await r.json();
+        }
+        const group = GROUP[region] || 'unknown';
+        localStorage.setItem(VOTE_KEY, JSON.stringify({ id: saved.id, token: saved.deleteToken, answer, group }));
+        if (data) { data[answer]++; data.total++; if (data.groups[group]) data.groups[group][answer]++; }
+        msg.textContent = T.thanksVote; retract.hidden = false; render();
+      } catch (err) {
+        msg.textContent = err.status === 429 ? T.tooMany : err.code === 'bot_check' ? T.botCheck : T.error;
+      }
+    });
+
+    load().then(() => {
+      if (mine()) { retract.hidden = false; render(); }
+    });
+  })();
+
+  /* ---------- the sky ---------- */
+  const box = document.getElementById('sky');
+  if (!box) return;
+  const canvas = box.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const tip = box.querySelector('.tip');
+  const countEl = box.querySelector('.count');
+  const legendEl = document.getElementById('legend');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let people = [], hats = [], links = [], meId = localStorage.getItem(ME_KEY);
+  let W = 0, H = 0, hover = null;
+
+  if (DEMO) {
+    const d = document.createElement('div');
+    d.className = 'demo'; d.textContent = T.demo; box.appendChild(d);
+  }
+
+  function layout() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = box.clientWidth; H = box.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const size = people.length > 600 ? 10 : people.length > 200 ? 13 : 17;
+    // Everyone forms the flag together: hats are dealt in turn into three bands
+    // (black, yellow, red), whatever their role. The more hats, the clearer the flag.
+    const bandW = (W - 40) / 3;
+    hats = people.map((p, i) => {
+      const r = rng(hash(p.id));
+      const band = i % 3;
+      return { p, band, color: FLAG[band], x: 20 + band * bandW + 12 + r() * (bandW - 24), y: 92 + r() * (H - 118), ph: r() * Math.PI * 2, s: p.id === meId ? size * 1.7 : size };
+    });
+    // Every hat gets a line to the nearest hat with a *different* role:
+    // those who differ get connected. A grid keeps it fast.
+    links = [];
+    const cell = 90, grid = new Map();
+    hats.forEach((h, i) => {
+      const k = Math.floor(h.x / cell) + ',' + Math.floor(h.y / cell);
+      if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i);
+    });
+    hats.forEach((h, i) => {
+      const cx = Math.floor(h.x / cell), cy = Math.floor(h.y / cell);
+      let best = -1, bd = Infinity;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        (grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(j => {
+          if (j === i || hats[j].p.role === h.p.role) return;
+          const d = (hats[j].x - h.x) ** 2 + (hats[j].y - h.y) ** 2;
+          if (d < bd) { bd = d; best = j; }
+        });
+      }
+      if (best >= 0) links.push([i, best]);
+    });
+  }
+
+  function pos(h, t) {
+    return reduce ? [h.x, h.y] : [h.x + Math.sin(t / 2400 + h.ph) * 3, h.y + Math.cos(t / 1900 + h.ph) * 4];
+  }
+
+  function drawHat(x, y, s, color, isMe, isHover) {
+    ctx.save(); ctx.translate(x, y);
+    const k = s / 20;
+    ctx.scale(k, k);
+    ctx.beginPath(); ctx.ellipse(0, 6, 19, 4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-12, 6); ctx.bezierCurveTo(-12, -12, -7, -16, 0, -16); ctx.bezierCurveTo(7, -16, 12, -12, 12, 6); ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(-11.6, 0, 23.2, 3);
+    if (color === '#f6c700' || isHover || isMe) {
+      ctx.lineWidth = isMe || isHover ? 2.2 : 1.2; ctx.strokeStyle = '#111';
+      ctx.beginPath(); ctx.ellipse(0, 6, 19, 4, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-12, 6); ctx.bezierCurveTo(-12, -12, -7, -16, 0, -16); ctx.bezierCurveTo(7, -16, 12, -12, 12, 6); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    // a faint tricolour in the sky, so the flag is there even before the hats are
+    const bw = (W - 40) / 3;
+    ['rgba(17,17,17,.07)', 'rgba(246,199,0,.13)', 'rgba(215,38,43,.09)'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(20 + i * bw, 0, bw, H); });
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    links.forEach(([a, b]) => {
+      const pa = pos(hats[a], t), pb = pos(hats[b], t);
+      ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]);
+    });
+    ctx.stroke();
+    hats.forEach(h => {
+      const [x, y] = pos(h, t);
+      h.cx = x; h.cy = y;
+      drawHat(x, y, h.s, h.color, h.p.id === meId, h === hover);
+      if (h.p.id === meId) {
+        ctx.font = '700 22px Caveat, "Segoe Print", cursive'; ctx.fillStyle = '#d7262b'; ctx.textAlign = 'center';
+        ctx.fillText(T.you, x, y - h.s * 1.1);
+      }
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  function updateCounts() {
+    const c = {}; Object.keys(ROLES).forEach(k => c[k] = 0);
+    people.forEach(p => { if (c[p.role] !== undefined) c[p.role]++; });
+    countEl.innerHTML = '';
+    countEl.append(people.length ? T.count(people.length) : T.empty);
+    if (people.length) {
+      const s = document.createElement('small');
+      s.textContent = T.split(Object.keys(c).filter(k => c[k] > 0).length, new Set(people.map(p => p.region)).size);
+      countEl.appendChild(s);
+    }
+    if (legendEl) {
+      legendEl.innerHTML = '';
+      Object.keys(ROLES).forEach(k => {
+        const span = document.createElement('span');
+        span.append(ROLES[k][LANG] + ' (' + c[k] + ')');
+        legendEl.appendChild(span);
+      });
+    }
+  }
+
+  function refresh() { layout(); updateCounts(); if (reduce) frame(0); }
+
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = null, bd = 18 * 18;
+    hats.forEach(h => { const d = (h.cx - mx) ** 2 + (h.cy - my) ** 2; if (d < bd) { bd = d; best = h; } });
+    hover = best;
+    if (best) {
+      const p = best.p;
+      tip.textContent = (ROLES[p.role] ? ROLES[p.role][LANG] : '') + ' · ' + (REGIONS[p.region] ? REGIONS[p.region][LANG] : '');
+      tip.style.left = best.cx + 'px'; tip.style.top = (best.cy - best.s) + 'px'; tip.style.display = 'block';
+    } else tip.style.display = 'none';
+    if (reduce) frame(0);
+  });
+  canvas.addEventListener('mouseleave', () => { hover = null; tip.style.display = 'none'; if (reduce) frame(0); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refresh, 150); });
+
+  /* ---------- join form ---------- */
+  const form = document.getElementById('join-form');
+  if (form) {
+    const roleSel = form.querySelector('[name=role]'), regSel = form.querySelector('[name=region]');
+    roleSel.add(new Option(T.pickRole, ''));
+    Object.keys(ROLES).forEach(k => roleSel.add(new Option(ROLES[k][LANG], k)));
+    regSel.add(new Option(T.pickRegion, ''));
+    Object.keys(REGIONS).forEach(k => regSel.add(new Option(REGIONS[k][LANG], k)));
+    const msg = form.querySelector('.formmsg');
+    addTurnstile(form, form.querySelector('button[type=submit]'));
+
+    // Button to remove your own hat (only on the device that placed it).
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.textContent = T.remove;
+    removeBtn.style.cssText = 'background:none;border:0;padding:0;margin-top:12px;font:15px var(--sans);color:var(--muted);text-decoration:underline;cursor:pointer';
+    removeBtn.hidden = true;
+    msg.after(removeBtn);
+    form.syncRemove = () => { removeBtn.hidden = !(meId && people.some(p => p.id === meId)); };
+
+    removeBtn.addEventListener('click', async () => {
+      try {
+        await Store.remove(meId, localStorage.getItem(TOKEN_KEY) || '');
+        people = people.filter(p => p.id !== meId);
+        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
+        refresh(); form.syncRemove();
+        msg.textContent = T.removed;
+      } catch (err) { msg.textContent = T.error; }
+    });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (meId && people.some(p => p.id === meId)) { msg.textContent = T.already; return; }
+      const role = roleSel.value, region = regSel.value;
+      if (!role || !region) { msg.textContent = T.needRole; return; }
+      if (!form.querySelector('[name=consent]').checked) { msg.textContent = T.needConsent; return; }
+      try {
+        const saved = await Store.add({ role, region, turnstile: turnstileToken(form) });
+        const rec = { id: saved.id, role: saved.role, region: saved.region };
+        meId = saved.id; localStorage.setItem(ME_KEY, meId);
+        if (saved.deleteToken) localStorage.setItem(TOKEN_KEY, saved.deleteToken);
+        localStorage.setItem(MINE_KEY, JSON.stringify(Object.assign({ t: Date.now() }, rec)));
+        people.push(rec);
+        refresh(); form.syncRemove();
+        msg.textContent = T.thanks;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        turnstileReset(form);
+        msg.textContent = err.status === 429 ? T.tooMany : err.code === 'invalid_name' ? T.badName : err.code === 'bot_check' ? T.botCheck : T.error;
+      }
+    });
+  }
+
+  /* ---------- share ---------- */
+  const share = document.getElementById('share');
+  if (share) share.addEventListener('click', async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url: location.href.split('?')[0] }); return; }
+      await navigator.clipboard.writeText(location.href.split('?')[0]);
+      share.nextElementSibling.textContent = T.copied;
+    } catch (e) { /* user cancelled */ }
+  });
+
+  /* ---------- start ---------- */
+  (async () => {
+    let loaded = false;
+    try { people = DEMO ? demoData(400) : await Store.list(); loaded = true; } catch (e) { people = []; }
+    // The list is cached for 30 s. Just placed? Then show your own hat already.
+    // Missing from the list for a while? Then it was removed.
+    if (!DEMO && loaded && meId && !people.some(p => p.id === meId)) {
+      let mineRec = null;
+      try { mineRec = JSON.parse(localStorage.getItem(MINE_KEY) || 'null'); } catch (e) { /* ignore */ }
+      if (mineRec && mineRec.id === meId && Date.now() - mineRec.t < 5 * 60 * 1000) {
+        people.push({ id: mineRec.id, role: mineRec.role, region: mineRec.region });
+      } else {
+        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
+      }
+    }
+    refresh();
+    if (form && form.syncRemove) form.syncRemove();
+    if (!reduce) requestAnimationFrame(frame);
+  })();
+})();
