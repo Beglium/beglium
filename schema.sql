@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS participants (
   role        TEXT NOT NULL,
   region      TEXT NOT NULL,
   name        TEXT NOT NULL DEFAULT '',
+  pledges     TEXT NOT NULL DEFAULT '',   -- what the participant will do, e.g. 'write_mp,share'
   created_at  INTEGER NOT NULL,
   delete_hash TEXT NOT NULL
 );

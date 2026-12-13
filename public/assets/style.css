@@ -300,3 +300,56 @@ details.privacy li { margin-bottom: 6px; }
   font: 400 19px/1.45 var(--body); color: var(--ink);
 }
 .ask strong { color: var(--red); }
+
+/* ---- the three proposals ---- */
+article.prop { position: relative; background: #fff; border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--black); padding: 24px 24px 8px 96px; margin: 30px 0; }
+article.prop:nth-of-type(2) { box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 3px var(--black); }
+article.prop:nth-of-type(3) { box-shadow: 8px 8px 0 var(--red); }
+.prop-no { position: absolute; left: 22px; top: 14px; margin: 0; font: 400 64px/1 var(--poster); color: var(--red); }
+article.prop h3 { font: 400 30px/1.1 var(--poster); margin: 0 0 6px; }
+.prop-lead { font: 700 24px/1.25 var(--hand); color: var(--red); margin: 0 0 12px; }
+.prop-need { font: 15px/1.5 var(--sans); background: var(--cream); border-left: 4px solid var(--yellow); padding: 10px 14px; }
+article.prop details.more { margin: 10px 0 14px; }
+.draft ol { font: 15px/1.55 var(--sans); padding-left: 22px; }
+.draft li { margin-bottom: 8px; }
+.draft-tag { display: inline-block; font: 700 12px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; background: var(--yellow); padding: 5px 9px; margin: 4px 0 6px; }
+
+/* ---- roadmap ---- */
+ol.roadmap { list-style: none; padding: 0; margin: 26px 0; border-left: 3px solid var(--black); }
+ol.roadmap li { position: relative; padding: 0 0 22px 28px; }
+ol.roadmap li::before { content: ""; position: absolute; left: -11px; top: 4px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 3px solid var(--black); }
+ol.roadmap li.now::before { background: var(--red); }
+ol.roadmap .when { display: block; font: 700 13px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+ol.roadmap p { margin: 0; font-size: 17px; }
+.adopt { background: var(--black); color: var(--cream); font: 15px/1.5 var(--sans); padding: 14px 18px; }
+.adopt strong { color: var(--yellow); display: block; font: 400 22px/1.2 var(--poster); margin-bottom: 4px; }
+
+/* ---- pledges ---- */
+.pledgecount { font: 15px/1.5 var(--sans); margin: 14px 0 6px; min-height: 1em; }
+fieldset.pledges { border: 0; padding: 0; margin: 4px 0 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 16px; }
+fieldset.pledges legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+fieldset.pledges legend small { font-weight: 400; color: var(--muted); }
+form.join fieldset.pledges label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 0; }
+fieldset.pledges input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+
+/* ---- things to do today ---- */
+.deeds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 26px 0; }
+.deed { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 18px 20px; font: 16px/1.5 var(--sans); }
+.deed:nth-child(3n+2) { border-top-color: var(--yellow); }
+.deed:nth-child(3n) { border-top-color: var(--red); }
+.deed:first-child { grid-column: 1 / -1; }
+.deed h3 { font: 400 24px/1.15 var(--poster); margin: 4px 0 8px; }
+.deed p { margin: 0 0 12px; }
+.deed .time { font: 700 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+textarea.letter { width: 100%; font: 15px/1.5 var(--body); padding: 12px; border: 2px solid var(--black); background: var(--cream); resize: vertical; margin-bottom: 12px; }
+.btn.small { font-size: 15px; padding: 11px 18px; box-shadow: 4px 4px 0 var(--black); }
+.copied { display: inline-block; margin-left: 12px; font: 600 14px/1.3 var(--sans); color: var(--muted); }
+ol.small-list { margin: 0 0 12px; padding-left: 22px; }
+ul.proofs { padding-left: 18px; font-size: 17px; }
+ul.proofs li { margin-bottom: 8px; }
+
+@media (max-width: 640px) {
+  article.prop { padding: 70px 18px 6px; }
+  .prop-no { left: 18px; top: 10px; font-size: 52px; }
+  .deeds, fieldset.pledges { grid-template-columns: 1fr; }
+}

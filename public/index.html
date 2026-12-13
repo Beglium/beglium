@@ -2,6 +2,13 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script>
+  // Chose a language before? Go straight there. (?choose shows this page anyway.)
+  try {
+    var l = localStorage.getItem('beglium.lang');
+    if (/^(nl|fr|de)$/.test(l) && !/[?&]choose\b/.test(location.search)) location.replace('/' + l + '/' + location.hash);
+  } catch (e) { /* storage blocked: just show the chooser */ }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beglium — De Beglische Revolutie · La Révolution beglique · Die Beglische Revolution</title>
 <meta name="description" content="Het moet anders. En beter. · Il faut faire autrement. Et mieux. · Es geht auch anders. Und besser.">
@@ -25,12 +32,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=deeac95b92">
+<link rel="stylesheet" href="assets/style.css?v=0952a15a8c">
 </head>
 <body class="chooser">
 
 <div class="notpipe" role="note">
-  <span><em>Ceci n'est pas belgium.be.</em> Burgerinitiatief · Initiative citoyenne · Bürgerinitiative. <a href="https://www.belgium.be">belgium.be</a></span>
+  <span><em>Ceci n'est pas belgium.be.</em> <span lang="nl">Burgerinitiatief, geen overheidssite.</span> · <span lang="fr">Initiative citoyenne, pas un site officiel.</span> · <span lang="de">Bürgerinitiative, keine Behördenseite.</span> <span lang="nl">Officieel</span> · <span lang="fr">Officiel</span> · <span lang="de">Offiziell</span>: <a href="https://www.belgium.be">belgium.be</a></span>
 </div>
 <div class="tricolor"></div>
 

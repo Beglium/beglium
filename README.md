@@ -4,8 +4,15 @@
 
 **Satire. And yet not. As absurd as Belgium itself.**
 
-A peaceful citizens' movement, not a party. When politics deadlocks over the budget,
-citizens chosen by lot decide, with independent experts checking the numbers. Parliament votes.
+A peaceful citizens' movement, not a party. We don't want power; we want better rules of the game.
+Beglium takes no position on policy (taxes, migration, the structure of the state), only on how
+decisions are made. Three open proposals, written by citizens, free for any member of parliament to adopt:
+
+1. **The emergency brake.** No budget after 60 days? A panel of citizens chosen by lot drafts one,
+   the Planning Bureau and the Court of Audit check the numbers, Parliament votes.
+2. **The Citizens' Chamber.** Don't just abolish the Senate; turn it into a chamber of citizens chosen by lot.
+3. **The peaceful path for big choices.** A fixed procedure, with citizens' assemblies and a consultation in
+   every part of the country, before any far-reaching state reform. Beglium does not choose the outcome.
 
 Website: https://beglium.be (Nederlands, Français, Deutsch)
 
@@ -13,16 +20,19 @@ Nobody's. Everybody's. Everything here is in the public domain (CC0).
 
 ## What the site does
 
+- **The three proposals** with draft texts (v0.1, open for improvement) and the plan: improve the texts,
+  a petition to the Chamber, then the list of constitutional articles open for revision.
 - **The sky above Beglium.** Every participant puts a bowler hat in the sky, with only a role
-  (civil servant, employee, employer, ...) and a region. No names, so nobody can pose as someone else. Every hat is
-  connected to a hat of someone with a different role.
-- **Citizen poll.** One yes/no question about the emergency brake. Only totals are published;
-  per part of the country only from 20 answers.
-- **Manifesto, timeline and actions** in three languages.
+  (civil servant, employee, employer, ...), a region and, optionally, what they will do (write to MPs,
+  share, put up the poster, organise a table discussion, help improve the texts). No names, so nobody can
+  pose as someone else. What people will do is only shown as totals.
+- **Things to do today:** a ready-made letter to MPs, the poster, a table-discussion kit.
+- **Timeline and FAQ** in three languages.
+- The citizen poll API (`functions/api/poll.js`) still exists but is no longer on the page.
 
 ## What data is stored
 
-- **Hat:** role, region, timestamp. No name, no email, no IP address.
+- **Hat:** role, region, chosen actions, timestamp. No name, no email, no IP address.
 - **Poll:** yes or no, optionally the region, timestamp. Individual answers are never published.
 - Whoever places a hat or an answer gets a token in their own browser and can remove it again.
 - Against abuse, a one-way hash of the connection address is kept for one day and deleted the
@@ -35,10 +45,10 @@ public/                 the website (static)
   index.html            language chooser
   nl/ fr/ de/           the three language versions
   assets/style.css      styles
-  assets/app.js         hat sky, poll, forms
+  assets/app.js         hat sky, forms, copy/share buttons
 functions/api/
   participants.js       API: list, add and remove hats
-  poll.js               API: citizen poll
+  poll.js               API: citizen poll (not used on the page at the moment)
 lib/server.js           shared helpers (input checks, abuse limit, cache)
 schema.sql              database tables
 brand/                  logo (bowler hat with a tricolour band)
@@ -56,12 +66,15 @@ npm run dev             # http://localhost:8788
 
 After changing `assets/app.js` or `assets/style.css`, run `npm run stamp` so browsers fetch the new version.
 
-`http://localhost:8788/nl/?demo` shows sample hats and sample poll results, clearly labelled
-as a sample.
+`http://localhost:8788/nl/?demo` shows sample hats, clearly labelled as a sample.
+
+An existing database from before the actions were added needs one extra column:
+`ALTER TABLE participants ADD COLUMN pledges TEXT NOT NULL DEFAULT '';`
 
 ## Contributing
 
-- A mistake, a better sentence or a translation? Open an issue or a pull request.
+- A mistake, a better sentence, a translation or a better draft text? Open an issue or a pull request.
+  Legal improvements to the draft texts are especially welcome.
 - Visitor-facing texts live in `public/nl/`, `public/fr/` and `public/de/`. Keep the three
   languages in step.
 - Code, comments and commit messages are in English.

@@ -13,6 +13,9 @@
 
   const LANG = (document.documentElement.lang || 'nl').slice(0, 2);
 
+  // Remember the language, so beglium.be/ sends you straight to it next time.
+  try { if (/^(nl|fr|de)$/.test(LANG)) localStorage.setItem('beglium.lang', LANG); } catch (e) { /* storage blocked */ }
+
   const ROLES = {
     public_sector:      { color: '#111111', nl: 'Ambtenaar / overheid', fr: 'Fonctionnaire / service public', de: 'Öffentlicher Dienst' },
     employee:     { color: '#d7262b', nl: 'Werknemer',            fr: 'Salarié·e',                     de: 'Arbeitnehmer' },
@@ -41,8 +44,23 @@
     abroad: { nl: 'Buitenland',      fr: 'Étranger',            de: 'Ausland' }
   };
 
+  // What participants promise to do. Shown only as totals.
+  const PLEDGES = {
+    write_mp: { nl: n => (n === 1 ? 'schrijft de Kamerleden' : 'schrijven hun Kamerleden'), fr: n => (n === 1 ? 'écrit à ses députés' : 'écrivent à leurs députés'), de: n => (n === 1 ? 'schreibt den Abgeordneten' : 'schreiben den Abgeordneten') },
+    share:    { nl: n => (n === 1 ? 'stuurt dit naar drie mensen' : 'sturen dit naar drie mensen'), fr: n => (n === 1 ? 'envoie ceci à trois personnes' : 'envoient ceci à trois personnes'), de: n => (n === 1 ? 'schickt dies an drei Menschen' : 'schicken dies an drei Menschen') },
+    poster:   { nl: n => (n === 1 ? 'hangt de poster op' : 'hangen de poster op'), fr: n => (n === 1 ? 'affiche le poster' : 'affichent le poster'), de: n => (n === 1 ? 'hängt das Plakat auf' : 'hängen das Plakat auf') },
+    table:    { nl: n => (n === 1 ? 'organiseert een tafelgesprek' : 'organiseren een tafelgesprek'), fr: n => (n === 1 ? 'organise une discussion autour d\'une table' : 'organisent une discussion autour d\'une table'), de: n => (n === 1 ? 'organisiert ein Tischgespräch' : 'organisieren ein Tischgespräch') },
+    draft:    { nl: n => (n === 1 ? 'helpt de teksten verbeteren' : 'helpen de teksten verbeteren'), fr: n => (n === 1 ? 'aide à améliorer les textes' : 'aident à améliorer les textes'), de: n => (n === 1 ? 'hilft, die Texte zu verbessern' : 'helfen, die Texte zu verbessern') }
+  };
+
+  const FEW = 50; // below this the counter speaks of "the first hats"
+
   const T = {
     nl: {
+      first: n => n === 1 ? 'De eerste hoed' : 'De eerste ' + n + ' hoeden',
+      firstSub: 'Elke hoed telt. Zet de jouwe erbij.',
+      doing: 'Wat de hoeden doen:',
+      copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
       count: n => n + (n === 1 ? ' hoed in de lucht' : ' hoeden in de lucht'),
       split: (r, g) => 'uit ' + r + (r === 1 ? ' rol' : ' verschillende rollen') + ' en ' + g + (g === 1 ? ' regio' : " regio's") + '. Samen één vlag.',
       empty: 'Nog geen hoeden. Wees de eerste.',
@@ -72,6 +90,10 @@
       groups: { flanders: 'Vlaanderen', wallonia: 'Wallonië', brussels: 'Brussel', east_belgium: 'Oostbelgië', abroad: 'Buitenland' }
     },
     fr: {
+      first: n => n === 1 ? 'Le premier chapeau' : 'Les ' + n + ' premiers chapeaux',
+      firstSub: 'Chaque chapeau compte. Ajoutez le vôtre.',
+      doing: 'Ce que font les chapeaux :',
+      copiedLetter: 'Copié. Collez la lettre dans un nouveau courriel.',
       count: n => n + (n === 1 ? ' chapeau dans le ciel' : ' chapeaux dans le ciel'),
       split: (r, g) => 'de ' + r + (r === 1 ? ' rôle' : ' rôles différents') + ' et ' + g + (g === 1 ? ' région' : ' régions') + '. Ensemble, un seul drapeau.',
       empty: 'Pas encore de chapeaux. Soyez le premier.',
@@ -101,6 +123,10 @@
       groups: { flanders: 'Flandre', wallonia: 'Wallonie', brussels: 'Bruxelles', east_belgium: 'Cantons de l\'Est', abroad: 'Étranger' }
     },
     de: {
+      first: n => n === 1 ? 'Der erste Hut' : 'Die ersten ' + n + ' Hüte',
+      firstSub: 'Jeder Hut zählt. Setzen Sie Ihren dazu.',
+      doing: 'Was die Hüte tun:',
+      copiedLetter: 'Kopiert. Fügen Sie den Brief in eine neue E-Mail ein.',
       count: n => n + (n === 1 ? ' Hut am Himmel' : ' Hüte am Himmel'),
       split: (r, g) => 'aus ' + r + (r === 1 ? ' Rolle' : ' verschiedenen Rollen') + ' und ' + g + (g === 1 ? ' Region' : ' Regionen') + '. Zusammen eine Flagge.',
       empty: 'Noch keine Hüte. Seien Sie der Erste.',
@@ -201,7 +227,8 @@
     for (let i = 0; i < n; i++) {
       let x = r() * 100, role = roles[0];
       for (let k = 0; k < roles.length; k++) { x -= weights[k]; if (x <= 0) { role = roles[k]; break; } }
-      out.push({ id: 'demo' + i, role, region: regions[Math.floor(r() * regions.length)] });
+      const pledges = Object.keys(PLEDGES).filter(() => r() < 0.3).join(',');
+      out.push({ id: 'demo' + i, role, region: regions[Math.floor(r() * regions.length)], pledges });
     }
     return out;
   }
@@ -458,11 +485,25 @@
     const c = {}; Object.keys(ROLES).forEach(k => c[k] = 0);
     people.forEach(p => { if (c[p.role] !== undefined) c[p.role]++; });
     countEl.innerHTML = '';
-    countEl.append(people.length ? T.count(people.length) : T.empty);
-    if (people.length) {
+    const n = people.length;
+    countEl.append(!n ? T.empty : n < FEW ? T.first(n) : T.count(n));
+    if (n && n < FEW) {
+      const s = document.createElement('small'); s.textContent = T.firstSub; countEl.appendChild(s);
+    } else if (n) {
       const s = document.createElement('small');
       s.textContent = T.split(Object.keys(c).filter(k => c[k] > 0).length, new Set(people.map(p => p.region)).size);
       countEl.appendChild(s);
+    }
+    const pc = document.getElementById('pledgecount');
+    if (pc) {
+      const tally = {}; Object.keys(PLEDGES).forEach(k => tally[k] = 0);
+      people.forEach(p => String(p.pledges || '').split(',').forEach(k => { if (k in tally) tally[k]++; }));
+      const parts = Object.keys(tally).filter(k => tally[k] > 0).map(k => tally[k] + ' ' + PLEDGES[k][LANG](tally[k]));
+      pc.innerHTML = '';
+      if (parts.length) {
+        const b = document.createElement('strong'); b.textContent = T.doing + ' ';
+        pc.append(b, parts.join(' · '));
+      }
     }
     if (legendEl) {
       legendEl.innerHTML = '';
@@ -528,8 +569,9 @@
       if (!role || !region) { msg.textContent = T.needRole; return; }
       if (!form.querySelector('[name=consent]').checked) { msg.textContent = T.needConsent; return; }
       try {
-        const saved = await Store.add({ role, region, turnstile: turnstileToken(form) });
-        const rec = { id: saved.id, role: saved.role, region: saved.region };
+        const pledges = [...form.querySelectorAll('[name=pledge]:checked')].map(i => i.value);
+        const saved = await Store.add({ role, region, pledges, turnstile: turnstileToken(form) });
+        const rec = { id: saved.id, role: saved.role, region: saved.region, pledges: Array.isArray(saved.pledges) ? saved.pledges.join(',') : (saved.pledges || pledges.join(',')) };
         meId = saved.id; localStorage.setItem(ME_KEY, meId);
         if (saved.deleteToken) localStorage.setItem(TOKEN_KEY, saved.deleteToken);
         localStorage.setItem(MINE_KEY, JSON.stringify(Object.assign({ t: Date.now() }, rec)));
@@ -554,6 +596,16 @@
     } catch (e) { /* user cancelled */ }
   });
 
+  /* ---------- copy buttons (e.g. the letter to MPs) ---------- */
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const src = document.getElementById(btn.dataset.copy);
+    if (!src) return;
+    const note = btn.nextElementSibling;
+    try { await navigator.clipboard.writeText(src.value || src.textContent); }
+    catch (e) { src.focus(); src.select(); try { document.execCommand('copy'); } catch (e2) { /* ignore */ } }
+    if (note) note.textContent = T.copiedLetter;
+  }));
+
   /* ---------- start ---------- */
   (async () => {
     let loaded = false;
@@ -564,7 +616,7 @@
       let mineRec = null;
       try { mineRec = JSON.parse(localStorage.getItem(MINE_KEY) || 'null'); } catch (e) { /* ignore */ }
       if (mineRec && mineRec.id === meId && Date.now() - mineRec.t < 5 * 60 * 1000) {
-        people.push({ id: mineRec.id, role: mineRec.role, region: mineRec.region });
+        people.push({ id: mineRec.id, role: mineRec.role, region: mineRec.region, pledges: mineRec.pledges || '' });
       } else {
         meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
       }
