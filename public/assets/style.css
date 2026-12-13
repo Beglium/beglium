@@ -369,3 +369,4 @@ form.critique .how { color: #cfc9bb; margin-top: 8px; }
 form.critique .btn { background: var(--yellow); color: var(--black); }
 h3.sub { font: 400 26px/1.15 var(--poster); margin: 34px 0 4px; }
 .deeds .deed:nth-child(2):last-child { grid-column: 1 / -1; }
+.prop-ally { font: 15px/1.5 var(--sans); background: #fff7d1; border-left: 4px solid var(--black); padding: 10px 14px; }
