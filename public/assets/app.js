@@ -49,7 +49,7 @@
     write_mp: { nl: n => (n === 1 ? 'schrijft de Kamerleden' : 'schrijven hun Kamerleden'), fr: n => (n === 1 ? 'écrit à ses députés' : 'écrivent à leurs députés'), de: n => (n === 1 ? 'schreibt den Abgeordneten' : 'schreiben den Abgeordneten') },
     share:    { nl: n => (n === 1 ? 'stuurt dit naar drie mensen' : 'sturen dit naar drie mensen'), fr: n => (n === 1 ? 'envoie ceci à trois personnes' : 'envoient ceci à trois personnes'), de: n => (n === 1 ? 'schickt dies an drei Menschen' : 'schicken dies an drei Menschen') },
     poster:   { nl: n => (n === 1 ? 'hangt de poster op' : 'hangen de poster op'), fr: n => (n === 1 ? 'affiche le poster' : 'affichent le poster'), de: n => (n === 1 ? 'hängt das Plakat auf' : 'hängen das Plakat auf') },
-    table:    { nl: n => (n === 1 ? 'organiseert een tafelgesprek' : 'organiseren een tafelgesprek'), fr: n => (n === 1 ? 'organise une discussion autour d\'une table' : 'organisent une discussion autour d\'une table'), de: n => (n === 1 ? 'organisiert ein Tischgespräch' : 'organisieren ein Tischgespräch') },
+    critique: { nl: n => (n === 1 ? 'kraakt een voorstel' : 'kraken een voorstel'), fr: n => (n === 1 ? 'démolit une proposition' : 'démolissent une proposition'), de: n => (n === 1 ? 'zerlegt einen Vorschlag' : 'zerlegen einen Vorschlag') },
     draft:    { nl: n => (n === 1 ? 'helpt de teksten verbeteren' : 'helpen de teksten verbeteren'), fr: n => (n === 1 ? 'aide à améliorer les textes' : 'aident à améliorer les textes'), de: n => (n === 1 ? 'hilft, die Texte zu verbessern' : 'helfen, die Texte zu verbessern') }
   };
 
@@ -61,6 +61,14 @@
       firstSub: 'Elke hoed telt. Zet de jouwe erbij.',
       doing: 'Wat de hoeden doen:',
       copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
+      countdown: (d, left) => left > 0
+        ? 'Dag ' + d + ' zonder volwaardige regering. Over ' + left + (left === 1 ? ' dag' : ' dagen') + ' zou de noodrem trekken.'
+        : left === 0 ? 'Dag ' + d + ' zonder volwaardige regering. Vandaag zou de noodrem trekken.'
+        : 'Dag ' + d + ' zonder volwaardige regering. De noodrem had ' + (-left) + (left === -1 ? ' dag' : ' dagen') + ' geleden moeten trekken.',
+      attacked: n => n === 0 ? 'Nog door niemand aangevallen.' : n + ' keer aangevallen.',
+      thanksCritique: 'Ontvangen. Bedankt, dit helpt.',
+      needText: 'Schrijf minstens één zin.',
+      tooManyCritique: 'Vanop deze verbinding kwam vandaag al genoeg kritiek. Probeer morgen opnieuw.',
       count: n => n + (n === 1 ? ' hoed in de lucht' : ' hoeden in de lucht'),
       split: (r, g) => 'uit ' + r + (r === 1 ? ' rol' : ' verschillende rollen') + ' en ' + g + (g === 1 ? ' regio' : " regio's") + '. Samen één vlag.',
       empty: 'Nog geen hoeden. Wees de eerste.',
@@ -94,6 +102,14 @@
       firstSub: 'Chaque chapeau compte. Ajoutez le vôtre.',
       doing: 'Ce que font les chapeaux :',
       copiedLetter: 'Copié. Collez la lettre dans un nouveau courriel.',
+      countdown: (d, left) => left > 0
+        ? 'Jour ' + d + ' sans gouvernement de plein exercice. Dans ' + left + (left === 1 ? ' jour' : ' jours') + ', le frein d\'urgence s\'activerait.'
+        : left === 0 ? 'Jour ' + d + ' sans gouvernement de plein exercice. Aujourd\'hui, le frein d\'urgence s\'activerait.'
+        : 'Jour ' + d + ' sans gouvernement de plein exercice. Le frein d\'urgence aurait dû s\'activer il y a ' + (-left) + (left === -1 ? ' jour.' : ' jours.'),
+      attacked: n => n === 0 ? 'Personne ne l\'a encore attaquée.' : 'Attaquée ' + n + ' fois.',
+      thanksCritique: 'Reçu. Merci, cela nous aide.',
+      needText: 'Écrivez au moins une phrase.',
+      tooManyCritique: 'Assez de critiques sont déjà venues de cette connexion aujourd\'hui. Réessayez demain.',
       count: n => n + (n === 1 ? ' chapeau dans le ciel' : ' chapeaux dans le ciel'),
       split: (r, g) => 'de ' + r + (r === 1 ? ' rôle' : ' rôles différents') + ' et ' + g + (g === 1 ? ' région' : ' régions') + '. Ensemble, un seul drapeau.',
       empty: 'Pas encore de chapeaux. Soyez le premier.',
@@ -127,6 +143,14 @@
       firstSub: 'Jeder Hut zählt. Setzen Sie Ihren dazu.',
       doing: 'Was die Hüte tun:',
       copiedLetter: 'Kopiert. Fügen Sie den Brief in eine neue E-Mail ein.',
+      countdown: (d, left) => left > 0
+        ? 'Tag ' + d + ' ohne vollwertige Regierung. In ' + left + (left === 1 ? ' Tag' : ' Tagen') + ' würde die Notbremse greifen.'
+        : left === 0 ? 'Tag ' + d + ' ohne vollwertige Regierung. Heute würde die Notbremse greifen.'
+        : 'Tag ' + d + ' ohne vollwertige Regierung. Die Notbremse hätte vor ' + (-left) + (left === -1 ? ' Tag' : ' Tagen') + ' greifen müssen.',
+      attacked: n => n === 0 ? 'Noch von niemandem angegriffen.' : n + '-mal angegriffen.',
+      thanksCritique: 'Angekommen. Danke, das hilft.',
+      needText: 'Schreiben Sie mindestens einen Satz.',
+      tooManyCritique: 'Von dieser Verbindung kam heute schon genug Kritik. Bitte morgen erneut versuchen.',
       count: n => n + (n === 1 ? ' Hut am Himmel' : ' Hüte am Himmel'),
       split: (r, g) => 'aus ' + r + (r === 1 ? ' Rolle' : ' verschiedenen Rollen') + ' und ' + g + (g === 1 ? ' Region' : ' Regionen') + '. Zusammen eine Flagge.',
       empty: 'Noch keine Hüte. Seien Sie der Erste.',
@@ -261,6 +285,58 @@
     const d = form.querySelector('.cf-turnstile');
     if (d && window.turnstile) try { window.turnstile.reset(d); } catch (e) { /* ignore */ }
   }
+
+  /* ---------- countdown: days without a full government ----------
+   * <p id="countdown" data-since="YYYY-MM-DD" data-brake-days="60" data-end="">.
+   * Fill in data-end (YYYY-MM-DD) once a new government is sworn in: the line then disappears. */
+  (function countdown() {
+    const el = document.getElementById('countdown');
+    if (!el || el.dataset.end) return;
+    const [y, m, d] = el.dataset.since.split('-').map(Number);
+    const since = new Date(y, m - 1, d), now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today - since) / 86400000);
+    if (days < 1) return;
+    el.textContent = T.countdown(days, Number(el.dataset.brakeDays || 60) - days);
+  })();
+
+  /* ---------- critique: attack the proposals ---------- */
+  (function critique() {
+    const form = document.getElementById('critique-form');
+    const API_C = '/api/critique';
+    const counters = document.querySelectorAll('.attacked[data-proposal]');
+    let counts = null;
+    function show() {
+      if (!counts) return;
+      counters.forEach(c => { c.textContent = T.attacked(counts[c.dataset.proposal] || 0); });
+    }
+    if (DEMO) { counts = { brake: 37, chamber: 21, choices: 54, general: 12 }; show(); }
+    else if (counters.length) fetch(API_C).then(r => r.ok ? r.json() : null).then(d => { counts = d; show(); }).catch(() => {});
+    // "Attack this proposal" buttons preselect the proposal in the form.
+    document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+      if (form) form.proposal.value = a.dataset.pick;
+      setTimeout(() => form && form.text.focus({ preventScroll: true }), 400);
+    }));
+    if (!form) return;
+    const msg = form.querySelector('.formmsg');
+    addTurnstile(form, form.querySelector('button[type=submit]'));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = form.text.value.trim(), proposal = form.proposal.value;
+      if (text.length < 10) { msg.textContent = T.needText; return; }
+      try {
+        if (!DEMO) {
+          const r = await fetch(API_C, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ proposal, text, turnstile: turnstileToken(form) }) });
+          if (!r.ok) { const err = await failure(r); turnstileReset(form); throw err; }
+        }
+        form.text.value = '';
+        msg.textContent = T.thanksCritique;
+        if (counts) { counts[proposal] = (counts[proposal] || 0) + 1; show(); }
+      } catch (err) {
+        msg.textContent = err.status === 429 ? T.tooManyCritique : err.code === 'bot_check' ? T.botCheck : T.error;
+      }
+    });
+  })();
 
   /* ---------- citizen poll ---------- */
   (function poll() {

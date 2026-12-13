@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=0952a15a8c">
+<link rel="stylesheet" href="../assets/style.css?v=d700c6d3db">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -45,10 +45,11 @@
   <p class="tagline">Il faut faire autrement. Et mieux.</p>
   <p class="movement">La Révolution beglique · 100 % pacifique · pas un parti</p>
   <p class="absurd">De la satire. Et pourtant pas. Aussi absurde que la Belgique elle-même.</p>
-  <p class="ask">Nous ne voulons pas le pouvoir. Nous voulons <strong>de meilleures règles du jeu</strong>. Trois propositions ouvertes, écrites par des citoyens, prêtes pour tout parlementaire qui voudra les déposer. <strong>Vous pouvez aider.</strong></p>
+  <p class="ask"><strong>Pas de parti. Pas de chef.</strong> Trois propositions pour que la Belgique continue de fonctionner, même quand la politique est bloquée. De tout le monde, pour tout le monde.</p>
+  <p class="countdown" id="countdown" data-since="2026-12-12" data-brake-days="60" data-end="" aria-live="polite"></p>
   <div class="hero-cta">
     <a class="btn" href="#join">Participez</a>
-    <a class="btn ghost" href="#proposals">Lisez les trois propositions</a>
+    <a class="btn ghost" href="#proposals">Lisez les propositions</a>
   </div>
 </header>
 
@@ -73,7 +74,7 @@
 <main class="wrap">
 
   <section id="proposals">
-    <p class="eyebrow">Le paquet</p>
+    <p class="eyebrow">Ce que nous voulons</p>
     <h2>Trois nouvelles règles du jeu.</h2>
     <p>Beglium ne vous dit pas quoi penser des impôts, de la migration ou de la structure de l'État. Les partis sont là pour ça. Nous, nous parlons de <strong>la manière dont nous décidons</strong>. Car quel que soit le parti pour lequel vous votez : un pays à l'arrêt pendant des mois ne sert personne.</p>
 
@@ -95,7 +96,6 @@
         </ol>
       </div></details>
     </article>
-
     <article class="prop">
       <p class="prop-no">2</p>
       <h3>La Chambre citoyenne</h3>
@@ -113,7 +113,6 @@
         </ol>
       </div></details>
     </article>
-
     <article class="prop">
       <p class="prop-no">3</p>
       <h3>La voie pacifique pour les grands choix</h3>
@@ -132,31 +131,25 @@
       </div></details>
     </article>
 
-    <p class="how">Améliorer est permis, et c'est même le but. Tous les textes sont à tout le monde (CC0). Vous êtes parlementaire ? Reprenez un texte et déposez-le, sous votre propre nom. Vous n'avez besoin de l'autorisation de personne.</p>
-  </section>
-
-  <section id="plan">
-    <p class="eyebrow">Le plan</p>
-    <h2 class="small">De l'intérieur, en trois étapes</h2>
+    <h3 class="sub">Comment en faire une loi ?</h3>
     <ol class="roadmap">
-      <li class="now"><span class="when">Maintenant</span><h3>Améliorer les textes ensemble</h3><p>Tout le monde peut contribuer : autour d'une table de cuisine, par e-mail ou en ligne. Plus il y a de personnes qui améliorent les propositions, plus elles sont solides.</p></li>
-      <li><span class="when">Ensuite</span><h3>Une pétition à la Chambre pour le frein d'urgence</h3><p>À partir de 25 000 signatures réparties sur les trois Régions, la Chambre doit entendre le pétitionnaire. Le frein d'urgence est alors officiellement à l'ordre du jour.</p></li>
-      <li><span class="when">Avant les prochaines élections</span><h3>Sur la liste de la révision de la Constitution</h3><p>Un article de la Constitution ne peut être modifié que s'il figure, avant les élections, sur la liste des articles soumis à révision. Nous demandons à tous les partis d'y inscrire la Chambre citoyenne et la voie pacifique.</p></li>
+      <li class="now"><span class="when">Maintenant</span><p>Améliorer les textes, avec vos remarques.</p></li>
+      <li><span class="when">Ensuite</span><p>Une pétition à la Chambre. À partir de 25 000 signatures, réparties sur les trois Régions, la Chambre doit nous entendre.</p></li>
+      <li><span class="when">Avant les prochaines élections</span><p>Inscrire les articles nécessaires de la Constitution sur la liste des articles qui peuvent être révisés.</p></li>
     </ol>
-    <div class="adopt"><strong>Adopté par des parlementaires : personne pour l'instant.</strong> Nous tenons ce compteur honnêtement. Si un parlementaire reprend un texte, il figurera ici, avec le nom de son parti.</div>
+    <p class="how">Tous les textes sont à tout le monde (CC0). Tout parlementaire peut les reprendre et les déposer. Jusqu'ici, personne ne l'a fait.</p>
   </section>
 
   <section id="join">
-    <p class="eyebrow">Participez</p>
+    <p class="eyebrow">Participez · 1</p>
     <h2>Mettez votre chapeau dans le ciel.</h2>
-    <p>Avec votre chapeau, vous soutenez les trois propositions. Pas de nom, pas d'e-mail : seulement votre rôle, votre région et ce que vous voulez faire. Fonctionnaires, salariés, employeurs, indépendants, étudiants, pensionnés : ensemble, tous les chapeaux forment le drapeau tricolore. <span class="scribble">Chaque chapeau compte.</span></p>
+    <p>C'est ainsi que nous montrons combien de personnes veulent de meilleures règles du jeu. Pas de nom, pas d'e-mail : seulement votre rôle et votre région. Ensemble, tous les chapeaux forment le drapeau tricolore.</p>
 
     <div class="skybox" id="sky">
       <canvas aria-label="Les participants comme des chapeaux dans le ciel"></canvas>
       <div class="count" aria-live="polite"></div>
       <div class="tip"></div>
     </div>
-    <div class="pledgecount" id="pledgecount" aria-live="polite"></div>
 
     <form class="join" id="join-form" novalidate>
       <h3>Je participe</h3>
@@ -164,29 +157,19 @@
         <div><label for="f-role">Je suis</label><select id="f-role" name="role" required></select></div>
         <div><label for="f-region">J'habite</label><select id="f-region" name="region" required></select></div>
       </div>
-      <fieldset class="pledges">
-        <legend>Et je vais <small>(cochez ce que vous voulez, ou rien du tout)</small></legend>
-        <label><input type="checkbox" name="pledge" value="write_mp"> écrire à mes députés</label>
-        <label><input type="checkbox" name="pledge" value="share"> envoyer ceci à trois personnes</label>
-        <label><input type="checkbox" name="pledge" value="poster"> accrocher l'affiche</label>
-        <label><input type="checkbox" name="pledge" value="table"> organiser une discussion autour d'une table</label>
-        <label><input type="checkbox" name="pledge" value="draft"> aider à améliorer les textes</label>
-      </fieldset>
-      <label class="consent"><input type="checkbox" name="consent"> <span>J'accepte que mon rôle, ma région et ce que je coche soient affichés publiquement comme participation à ce mouvement citoyen. Je peux toujours retirer mon chapeau.</span></label>
+      <label class="consent"><input type="checkbox" name="consent"> <span>J'accepte que mon rôle et ma région soient affichés publiquement comme participation à ce mouvement citoyen. Je peux toujours retirer mon chapeau.</span></label>
       <button class="btn" type="submit">Mettre mon chapeau dans le ciel</button>
       <p class="formmsg" aria-live="polite"></p>
     </form>
   </section>
 
   <section id="actions">
-    <p class="eyebrow">Ce que vous pouvez faire aujourd'hui</p>
-    <h2 class="small">Choisissez ce qui vous convient</h2>
-
+    <p class="eyebrow">Participez · 2</p>
+    <h2>Faites-le savoir à ceux qui décident.</h2>
     <div class="deeds">
       <article class="deed">
-        <span class="time">5 minutes</span>
         <h3>Écrivez à vos députés</h3>
-        <p>Les parlementaires comptent les e-mails des électeurs. Copiez cette lettre, ajoutez votre nom et votre commune et envoyez-la aux députés de votre circonscription. Leurs adresses figurent sur <a href="https://www.lachambre.be" rel="noopener">lachambre.be</a>, dans la liste des députés.</p>
+        <p>Copiez cette lettre, ajoutez votre nom et votre commune et envoyez-la aux députés de votre circonscription. Leurs adresses figurent sur <a href="https://www.lachambre.be" rel="noopener">lachambre.be</a>, dans la liste des députés.</p>
         <textarea class="letter" id="letter" readonly rows="11">Madame, Monsieur le député,
 
 Notre pays se retrouve une fois de plus sans gouvernement, faute d'accord sur le budget. Je ne vous demande pas de choisir un parti, mais de meilleures règles du jeu.
@@ -200,49 +183,34 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
 [votre commune]</textarea>
         <button class="btn small" type="button" data-copy="letter">Copier la lettre</button><span class="copied" aria-live="polite"></span>
       </article>
-
       <article class="deed">
-        <span class="time">10 minutes</span>
         <h3>Envoyez ceci à trois personnes</h3>
-        <p>Un collègue, un voisin et un membre de votre famille. De préférence quelqu'un qui vote autrement que vous. Un mouvement sans chef ne grandit que de personne à personne.</p>
-        <button class="btn small" type="button" id="share">Partager cette page</button><span class="copied" aria-live="polite"></span>
-      </article>
-
-      <article class="deed">
-        <span class="time">1 minute</span>
-        <h3>Accrochez l'affiche</h3>
-        <p>À votre fenêtre, sur le panneau d'affichage au travail, à la cantine, ou comme photo de profil. Avec un code QR vers cette page.</p>
-        <a class="btn small ghost" href="/pers/poster-fr.png" download>Télécharger l'affiche (A4)</a>
-      </article>
-
-      <article class="deed">
-        <span class="time">Une soirée</span>
-        <h3>Organisez une discussion autour d'une table</h3>
-        <p>À la maison, au café ou à la friterie. Six à dix personnes, de préférence aussi différentes que possible, et une proposition. Trois questions :</p>
-        <ol class="small-list">
-          <li>Qu'est-ce qui est bon dans cette proposition ?</li>
-          <li>Qu'est-ce qui pourrait mal tourner ?</li>
-          <li>Que changeriez-vous ?</li>
-        </ol>
-        <p>Envoyez vos réponses à <a href="mailto:contact@beglium.be">contact@beglium.be</a>. C'est ainsi que les textes s'améliorent.</p>
-      </article>
-
-      <article class="deed">
-        <span class="time">Si vous vous y connaissez en droit, en budget ou en politique</span>
-        <h3>Contribuez aux textes</h3>
-        <p>Juriste, fonctionnaire, spécialiste du budget, politologue ou simplement critique ? Les projets de texte sont en v0.1. Ils ne deviendront solides que si des personnes qui s'y connaissent les améliorent. Faites une proposition sur <a href="https://github.com/Beglium/beglium" rel="noopener">GitHub</a> ou écrivez à <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
-      </article>
-
-      <article class="deed">
-        <span class="time">Bientôt</span>
-        <h3>Signez la pétition à la Chambre</h3>
-        <p>Dès que la pétition pour le frein d'urgence sera ouverte sur la plateforme officielle des pétitions de la Chambre, vous trouverez le lien ici. Vous voulez déposer la pétition en tant que citoyen ? Faites-le-nous savoir via <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
+        <p>Un collègue, un voisin et un membre de votre famille. De préférence quelqu'un qui vote autrement que vous.</p>
+        <p><button class="btn small" type="button" id="share">Partager cette page</button><span class="copied" aria-live="polite"></span></p>
+        <p><a href="/pers/poster-fr.png" download>Ou accrochez l'affiche (A4)</a></p>
       </article>
     </div>
+  </section>
 
-    <div class="note">
-      <strong>Vous travaillez pour les pouvoirs publics ?</strong> Bienvenue, vous êtes au cœur de cette histoire. Participez toutefois en tant que citoyen, sur votre temps libre. Ne parlez pas au nom de votre service et n'utilisez pas d'informations obtenues dans le cadre de votre travail.
-    </div>
+  <section id="critique">
+    <p class="eyebrow">Participez · 3</p>
+    <h2>Vous voyez une erreur ? Dites-le.</h2>
+    <p>Ceci est une première version. Vous trouvez une proposition mauvaise, naïve ou irréalisable ? Dites pourquoi. La critique aide aussi : avec les meilleures remarques, nous ferons la version 2.</p>
+    <form class="join critique" id="critique-form" novalidate>
+      <label for="c-proposal">Sur quelle proposition ?</label>
+      <select id="c-proposal" name="proposal">
+        <option value="brake">Le frein d'urgence</option>
+        <option value="chamber">La Chambre citoyenne</option>
+        <option value="choices">La voie pacifique pour les grands choix</option>
+        <option value="general">L'idée dans son ensemble</option>
+      </select>
+      <label for="c-text">Qu'est-ce qui ne va pas, ou qu'est-ce qui peut être mieux ?</label>
+      <textarea id="c-text" name="text" rows="5" maxlength="2000"></textarea>
+      <p class="how">Pas besoin de nom, et n'y mettez pas non plus de données personnelles. Nous ne publions pas votre texte.</p>
+      <button class="btn" type="submit">Envoyer</button>
+      <p class="formmsg" aria-live="polite"></p>
+    </form>
+    <p class="how">Vous vous y connaissez en droit ou en budgets ? Vous pouvez aussi écrire directement avec nous sur <a href="https://github.com/Beglium/beglium" rel="noopener">GitHub</a> ou envoyer un e-mail à <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
   </section>
 
   <section id="why">
@@ -254,7 +222,7 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
       <div><strong>652</strong><span>jours sans gouvernement de plein exercice entre 2018 et 2020</span></div>
       <div><strong>613</strong><span>jours de formation en Région bruxelloise, jusqu'en février 2026</span></div>
     </div>
-    <p>Et pourtant, le pays a continué de tourner : salaires, écoles, soins, pensions. C'est grâce à un pilote automatique : avec les <strong>douzièmes provisoires</strong>, l'État peut dépenser chaque mois un douzième du budget précédent. Ils font tourner le pays, mais ne décident rien. Ce qui bloque, ce n'est pas l'État, mais la <strong>particratie</strong> : une poignée de présidents de parti à huis clos. <span class="scribble">La démocratie n'est pas dépassée. Nos règles du jeu, oui.</span></p>
+    <p>Le pays tourne alors en pilote automatique : avec les <strong>douzièmes provisoires</strong>, l'État peut dépenser chaque mois un douzième du budget précédent. Les salaires et les pensions sont payés, mais plus personne ne décide rien. Ce qui bloque, ce n'est pas l'État, mais la concertation entre une poignée de présidents de parti. <span class="scribble">La démocratie n'est pas dépassée. Nos règles du jeu, oui.</span></p>
 
     <details class="more">
       <summary>Le palmarès beglique : chronologie et sources</summary>
@@ -287,29 +255,26 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
   </section>
 
   <section id="faq">
-    <p class="eyebrow">Mais…</p>
-    <h2 class="small">Les questions que vous vous posez</h2>
-    <details class="more"><summary>Est-ce un parti en devenir ?</summary><div class="inner"><p>Non, et ça ne le deviendra jamais. Beglium ne présente pas de candidats, ne soutient aucun parti et ne prend pas position sur les politiques. Il n'y a ni chef ni comité. Il n'y a que des textes, et ils sont à tout le monde. Tout parlementaire, de quelque parti que ce soit, peut les reprendre.</p></div></details>
-    <details class="more"><summary>Est-ce que ça parle de la scission de la Belgique ?</summary><div class="inner"><p>Non. Beglium ne choisit pas d'issue : ni pour une scission, ni contre. Ce que nous demandons, c'est qu'un choix aussi important, dans quelque direction que ce soit, se fasse de manière pacifique, ouverte et avec les citoyens. Pas dans un conclave nocturne, et pas dans la rue.</p></div></details>
-    <details class="more"><summary>Le tirage au sort n'est-il pas antidémocratique ?</summary><div class="inner"><p>Au contraire. Des citoyens tirés au sort reflètent le pays : jeunes et moins jeunes, Flamands, Wallons, Bruxellois et germanophones, tous les métiers. Le Parlement garde le dernier mot. Le tirage au sort s'ajoute aux élections, il ne les remplace pas.</p></div></details>
-    <details class="more"><summary>Des citoyens ordinaires peuvent-ils établir un budget ?</summary><div class="inner"><p>Avec du temps, des experts et des chiffres : oui. Et aujourd'hui, ce ne sont pas non plus des experts budgétaires qui font les choix, mais une poignée de présidents de parti. Dans notre proposition, le Bureau du Plan et la Cour des comptes vérifient chaque chiffre.</p></div></details>
-    <details class="more"><summary>Est-ce réaliste ?</summary><div class="inner"><p>Oui, par les voies qui existent déjà aujourd'hui : une proposition de loi de n'importe quel parlementaire, une pétition à la Chambre, et la liste des articles de la Constitution soumis à révision. Pas de révolution dans la rue, donc, mais bien une révolution des règles du jeu.</p></div></details>
-    <details class="more"><summary>Qui est derrière tout ça ?</summary><div class="inner"><p>Personne et tout le monde. Il n'y a ni fondateur, ni comité, ni porte-parole. Ce qui compte, ce sont les textes. Le code complet de ce site est public, tout comme tous les textes.</p></div></details>
+    <p class="eyebrow">Questions</p>
+    <h2 class="small">Mais…</h2>
+    <details class="more"><summary>Est-ce un parti ?</summary><div class="inner"><p>Non, et ça ne le deviendra jamais. Beglium ne présente pas de candidats, ne soutient aucun parti et ne dit rien sur les impôts, la migration ou d'autres choix politiques. Il n'y a pas de chef. Tout parlementaire, de quelque parti que ce soit, peut reprendre les textes.</p></div></details>
+    <details class="more"><summary>Est-ce que ça parle de la scission de la Belgique ?</summary><div class="inner"><p>Non. Beglium n'est ni pour ni contre une scission. Nous demandons seulement qu'un choix aussi important, dans quelque direction que ce soit, se fasse de manière pacifique, ouverte et avec les citoyens.</p></div></details>
+    <details class="more"><summary>Le tirage au sort n'est-il pas antidémocratique ?</summary><div class="inner"><p>Non. Des citoyens tirés au sort sont un reflet du pays : jeunes et moins jeunes, de toutes les parties du pays, de tous les métiers. Le Parlement garde le dernier mot. Le tirage au sort s'ajoute aux élections, il ne les remplace pas. En Communauté germanophone et au Parlement bruxellois, des citoyens tirés au sort participent déjà.</p></div></details>
+    <details class="more"><summary>Est-ce réaliste ?</summary><div class="inner"><p>Oui, par la voie normale : une proposition de loi d'un parlementaire, une pétition à la Chambre et une révision de la Constitution. Pas de révolution dans la rue, mais bien dans les règles du jeu.</p></div></details>
   </section>
 
   <section id="origin">
-    <p class="eyebrow">Comment ça marche</p>
+    <p class="eyebrow">Qui est derrière tout ça ?</p>
     <h2>À personne. À tout le monde.</h2>
-    <p>Ce site a été mis en ligne le jour de la chute du gouvernement, en trois langues. Sans parti, sans subside, sans conclave. Chaque chapeau dans le ciel et chaque phrase améliorée fait le mouvement.</p>
+    <p>Il n'y a ni fondateur, ni comité, ni porte-parole. Tout est public : textes, affiche et code sont dans le domaine public (CC0). Copiez, traduisez, améliorez : <a href="https://github.com/Beglium/beglium" rel="noopener">github.com/Beglium/beglium</a></p>
     <div class="principles">
-      <div><strong>100 % pacifique</strong><p>Pas de violence, pas de blocages, pas de haine. Seulement de meilleures propositions et un signal que plus personne ne peut ignorer.</p></div>
-      <div><strong>Pas de parti, pas de position</strong><p>Jamais de candidats, jamais de position sur les politiques. Seulement sur la manière dont nous décidons.</p></div>
-      <div><strong>Rassembleur</strong><p>Fonctionnaires, salariés, employeurs, indépendants, étudiants et pensionnés. Flamands, Wallons, Bruxellois et germanophones.</p></div>
+      <div><strong>100 % pacifique</strong><p>Pas de violence, pas de blocages, pas de haine.</p></div>
+      <div><strong>Pas de parti</strong><p>Jamais de candidats, jamais de position sur les politiques.</p></div>
+      <div><strong>Pour tout le monde</strong><p>Tous les métiers, tous les âges, toutes les parties du pays.</p></div>
     </div>
-    <ul class="commons">
-      <li><h3>Tout est à tout le monde</h3><p>Textes, affiche, design et code sont dans le domaine public (CC0). Copiez, traduisez, améliorez, déposez.</p></li>
-      <li><h3>Chacun peut l'améliorer</h3><p>Tout est public. Vous avez repéré une erreur ou vous avez une meilleure proposition ? Soumettez-la : <a href="https://github.com/Beglium/beglium" rel="noopener">github.com/Beglium/beglium</a></p></li>
-    </ul>
+    <div class="note">
+      <strong>Vous travaillez pour les pouvoirs publics ?</strong> Bienvenue. Participez toutefois en tant que citoyen, sur votre temps libre. Ne parlez pas au nom de votre service et n'utilisez pas d'informations obtenues dans le cadre de votre travail.
+    </div>
   </section>
 </main>
 
@@ -321,9 +286,10 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
     <details class="privacy"><summary><strong>Déclaration de confidentialité</strong></summary>
     <ul>
       <li><strong>Qui :</strong> Beglium, une initiative citoyenne. Contact : <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</li>
-      <li><strong>Quoi :</strong> pour un chapeau, votre rôle, votre région et les actions que vous cochez. Pas de nom, pas d'e-mail, pas d'adresse, pas de traçage, pas de cookies publicitaires.</li>
-      <li><strong>Pourquoi :</strong> pour montrer combien de personnes participent et ce qu'elles font. Comme cela révèle une opinion politique, nous demandons votre consentement explicite (article 9.2.a du RGPD). Sans case cochée, nous ne conservons rien.</li>
-      <li><strong>Qui le voit :</strong> rôle et région sont publics dans le ciel ; les actions ne sont affichées qu'en totaux. Notre hébergeur traite les données pour notre compte ; la base de données se trouve dans l'UE.</li>
+      <li><strong>Quoi :</strong> pour un chapeau, votre rôle et votre région. Pas de nom, pas d'e-mail, pas d'adresse, pas de traçage, pas de cookies publicitaires.</li>
+      <li><strong>Remarques :</strong> avec le formulaire « Vous voyez une erreur ? », votre texte et la proposition choisie, sans nom. Nous les lisons pour améliorer les textes, ne les publions pas et les effaçons à la fin de l'initiative.</li>
+      <li><strong>Pourquoi :</strong> pour montrer combien de personnes participent. Comme cela révèle une opinion politique, nous demandons votre consentement explicite (article 9.2.a du RGPD). Sans case cochée, nous ne conservons rien.</li>
+      <li><strong>Qui le voit :</strong> rôle et région sont publics dans le ciel. Notre hébergeur traite les données pour notre compte ; la base de données se trouve dans l'UE.</li>
       <li><strong>Combien de temps :</strong> jusqu'à ce que vous retiriez votre chapeau, ou jusqu'à la fin de l'initiative.</li>
       <li><strong>Abus :</strong> contre les abus, nous conservons un jour un code irréversible de votre adresse internet ; il est effacé le lendemain. Votre navigateur ne conserve que votre choix de langue et une clé qui vous permet de retirer votre propre chapeau.</li>
       <li><strong>Vos droits :</strong> accès, rectification, effacement et retrait du consentement : avec le bouton sur cette page ou via <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Vous pouvez introduire une plainte auprès de l'<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.</li>
@@ -333,6 +299,6 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
   </div>
 </footer>
 
-<script src="../assets/app.js?v=309ab944cb"></script>
+<script src="../assets/app.js?v=7956602851"></script>
 </body>
 </html>

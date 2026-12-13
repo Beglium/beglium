@@ -20,6 +20,15 @@ CREATE TABLE IF NOT EXISTS votes (
   delete_hash TEXT NOT NULL
 );
 
+-- Critiques of the proposals: only the proposal and the text. No name, no IP.
+-- Read by the stewards to improve the drafts; not published as such.
+CREATE TABLE IF NOT EXISTS critiques (
+  id          TEXT PRIMARY KEY,
+  proposal    TEXT NOT NULL CHECK (proposal IN ('brake', 'chamber', 'choices', 'general')),
+  text        TEXT NOT NULL,
+  created_at  INTEGER NOT NULL
+);
+
 -- Abuse limiting only; rows from previous days are deleted automatically.
 CREATE TABLE IF NOT EXISTS ratelimit (
   ip_hash TEXT NOT NULL,

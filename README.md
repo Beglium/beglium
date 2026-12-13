@@ -20,19 +20,19 @@ Nobody's. Everybody's. Everything here is in the public domain (CC0).
 
 ## What the site does
 
-- **The three proposals** with draft texts (v0.1, open for improvement) and the plan: improve the texts,
-  a petition to the Chamber, then the list of constitutional articles open for revision.
-- **The sky above Beglium.** Every participant puts a bowler hat in the sky, with only a role
-  (civil servant, employee, employer, ...), a region and, optionally, what they will do (write to MPs,
-  share, put up the poster, organise a table discussion, help improve the texts). No names, so nobody can
-  pose as someone else. What people will do is only shown as totals.
-- **Things to do today:** a ready-made letter to MPs, the poster, a table-discussion kit.
+- **The three proposals** with draft texts (v0.1, open for improvement) and how they could become law:
+  improve the texts, a petition to the Chamber, then the list of constitutional articles open for revision.
+- **A countdown** to day 60 without a full government: the day the emergency brake would kick in.
+- **Join in, three ways:** put a bowler hat in the sky (only a role and a region, no names, so nobody can
+  pose as someone else), write to your MPs with a ready-made letter, or send criticism of a proposal.
+  Criticism is read to improve the drafts and is never published; only totals per proposal are kept.
 - **Timeline and FAQ** in three languages.
 - The citizen poll API (`functions/api/poll.js`) still exists but is no longer on the page.
 
 ## What data is stored
 
-- **Hat:** role, region, chosen actions, timestamp. No name, no email, no IP address.
+- **Hat:** role, region, timestamp. No name, no email, no IP address.
+- **Criticism:** the chosen proposal and the text, timestamp. No name, no IP address. Not published.
 - **Poll:** yes or no, optionally the region, timestamp. Individual answers are never published.
 - Whoever places a hat or an answer gets a token in their own browser and can remove it again.
 - Against abuse, a one-way hash of the connection address is kept for one day and deleted the
@@ -48,6 +48,7 @@ public/                 the website (static)
   assets/app.js         hat sky, forms, copy/share buttons
 functions/api/
   participants.js       API: list, add and remove hats
+  critique.js           API: send criticism, count per proposal
   poll.js               API: citizen poll (not used on the page at the moment)
 lib/server.js           shared helpers (input checks, abuse limit, cache)
 schema.sql              database tables

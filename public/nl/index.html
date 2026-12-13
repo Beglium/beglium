@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=0952a15a8c">
+<link rel="stylesheet" href="../assets/style.css?v=d700c6d3db">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -45,10 +45,11 @@
   <p class="tagline">Het moet anders. En beter.</p>
   <p class="movement">De Beglische Revolutie · 100% vreedzaam · geen partij</p>
   <p class="absurd">Satire. En toch ook niet. Net zo absurd als België zelf.</p>
-  <p class="ask">Wij willen niet aan de macht. Wij willen <strong>betere spelregels</strong>. Drie open voorstellen, geschreven door burgers, klaar voor elk parlementslid dat ze wil indienen. <strong>Jij kan helpen.</strong></p>
+  <p class="ask"><strong>Geen partij. Geen leider.</strong> Drie voorstellen zodat België blijft werken, ook als de politiek vastloopt. Van iedereen, voor iedereen.</p>
+  <p class="countdown" id="countdown" data-since="2026-12-12" data-brake-days="60" data-end="" aria-live="polite"></p>
   <div class="hero-cta">
     <a class="btn" href="#join">Doe mee</a>
-    <a class="btn ghost" href="#proposals">Lees de drie voorstellen</a>
+    <a class="btn ghost" href="#proposals">Lees de voorstellen</a>
   </div>
 </header>
 
@@ -73,9 +74,9 @@
 <main class="wrap">
 
   <section id="proposals">
-    <p class="eyebrow">Het pakket</p>
+    <p class="eyebrow">Wat we willen</p>
     <h2>Drie nieuwe spelregels.</h2>
-    <p>Beglium zegt niet wat je moet vinden over belastingen, migratie of de staatsstructuur. Daar zijn partijen voor. Wij gaan over <strong>hoe we beslissen</strong>. Want welke partij je ook kiest: een land dat maanden stilvalt, dient niemand.</p>
+    <p>Beglium zegt niet wat je moet vinden over belastingen, migratie of de staatsstructuur. Daar zijn partijen voor. Wij gaan alleen over <strong>hoe we beslissen</strong>. Want welke partij je ook kiest: een land dat maanden stilvalt, helpt niemand.</p>
 
     <article class="prop">
       <p class="prop-no">1</p>
@@ -95,7 +96,6 @@
         </ol>
       </div></details>
     </article>
-
     <article class="prop">
       <p class="prop-no">2</p>
       <h3>De Burgerkamer</h3>
@@ -113,7 +113,6 @@
         </ol>
       </div></details>
     </article>
-
     <article class="prop">
       <p class="prop-no">3</p>
       <h3>De vreedzame weg voor grote keuzes</h3>
@@ -132,31 +131,25 @@
       </div></details>
     </article>
 
-    <p class="how">Verbeteren mag, en is zelfs de bedoeling. Alle teksten zijn van iedereen (CC0). Bent u parlementslid? Neem een tekst over en dien hem in, onder uw eigen naam. Je hoeft niemand toestemming te vragen.</p>
-  </section>
-
-  <section id="plan">
-    <p class="eyebrow">Het plan</p>
-    <h2 class="small">Van binnenuit, in drie stappen</h2>
+    <h3 class="sub">Hoe komt dit in de wet?</h3>
     <ol class="roadmap">
-      <li class="now"><span class="when">Nu</span><h3>De teksten samen beter maken</h3><p>Iedereen kan meeschrijven: aan een keukentafel, per mail of online. Hoe meer mensen de voorstellen verbeteren, hoe sterker ze staan.</p></li>
-      <li><span class="when">Daarna</span><h3>Een Kamerpetitie voor de noodrem</h3><p>Vanaf 25.000 handtekeningen, verspreid over de drie gewesten, moet de Kamer de indiener horen. Dan staat de noodrem officieel op de agenda.</p></li>
-      <li><span class="when">Voor de volgende verkiezingen</span><h3>Op de lijst van de grondwetsherziening</h3><p>Een grondwetsartikel kan alleen veranderen als het vóór de verkiezingen op de lijst van te herziene artikelen staat. Wij vragen alle partijen om de Burgerkamer en de vreedzame weg op die lijst te zetten.</p></li>
+      <li class="now"><span class="when">Nu</span><p>De teksten verbeteren, met jouw opmerkingen.</p></li>
+      <li><span class="when">Daarna</span><p>Een petitie in de Kamer. Bij 25.000 handtekeningen, verspreid over de drie gewesten, moet de Kamer ons horen.</p></li>
+      <li><span class="when">Voor de volgende verkiezingen</span><p>De nodige grondwetsartikelen op de lijst van artikelen die herzien mogen worden.</p></li>
     </ol>
-    <div class="adopt"><strong>Geadopteerd door parlementsleden: nog niemand.</strong> Dit getal houden we eerlijk bij. Neemt een parlementslid een tekst over, dan staat het hier, met de naam van de partij.</div>
+    <p class="how">Alle teksten zijn van iedereen (CC0). Elk parlementslid mag ze overnemen en indienen. Tot nu toe deed nog niemand dat.</p>
   </section>
 
   <section id="join">
-    <p class="eyebrow">Doe mee</p>
+    <p class="eyebrow">Doe mee · 1</p>
     <h2>Zet je hoed in de lucht.</h2>
-    <p>Met je hoed steun je de drie voorstellen. Geen naam, geen e-mail: alleen je rol, je regio en wat je wil doen. Ambtenaren, werknemers, werkgevers, zelfstandigen, studenten, gepensioneerden: samen vormen alle hoeden de driekleur. <span class="scribble">Elke hoed telt.</span></p>
+    <p>Zo tonen we hoeveel mensen betere spelregels willen. Geen naam, geen e-mail: alleen je rol en je regio. Samen vormen alle hoeden de driekleur.</p>
 
     <div class="skybox" id="sky">
       <canvas aria-label="Deelnemers als hoeden in de lucht"></canvas>
       <div class="count" aria-live="polite"></div>
       <div class="tip"></div>
     </div>
-    <div class="pledgecount" id="pledgecount" aria-live="polite"></div>
 
     <form class="join" id="join-form" novalidate>
       <h3>Ik doe mee</h3>
@@ -164,29 +157,19 @@
         <div><label for="f-role">Ik ben</label><select id="f-role" name="role" required></select></div>
         <div><label for="f-region">Ik woon in</label><select id="f-region" name="region" required></select></div>
       </div>
-      <fieldset class="pledges">
-        <legend>En ik ga <small>(vink aan wat je wil, mag ook niets)</small></legend>
-        <label><input type="checkbox" name="pledge" value="write_mp"> mijn Kamerleden schrijven</label>
-        <label><input type="checkbox" name="pledge" value="share"> dit naar drie mensen sturen</label>
-        <label><input type="checkbox" name="pledge" value="poster"> de poster ophangen</label>
-        <label><input type="checkbox" name="pledge" value="table"> een tafelgesprek organiseren</label>
-        <label><input type="checkbox" name="pledge" value="draft"> helpen de teksten te verbeteren</label>
-      </fieldset>
-      <label class="consent"><input type="checkbox" name="consent"> <span>Ik ga ermee akkoord dat mijn rol, mijn regio en wat ik aanvink openbaar getoond worden als deelname aan deze burgerbeweging. Ik kan mijn hoed altijd weghalen.</span></label>
+      <label class="consent"><input type="checkbox" name="consent"> <span>Ik ga ermee akkoord dat mijn rol en mijn regio openbaar getoond worden als deelname aan deze burgerbeweging. Ik kan mijn hoed altijd weghalen.</span></label>
       <button class="btn" type="submit">Zet mijn hoed in de lucht</button>
       <p class="formmsg" aria-live="polite"></p>
     </form>
   </section>
 
   <section id="actions">
-    <p class="eyebrow">Wat je vandaag kan doen</p>
-    <h2 class="small">Kies wat bij je past</h2>
-
+    <p class="eyebrow">Doe mee · 2</p>
+    <h2>Laat het weten aan wie beslist.</h2>
     <div class="deeds">
       <article class="deed">
-        <span class="time">5 minuten</span>
         <h3>Schrijf je Kamerleden</h3>
-        <p>Parlementsleden tellen mails van kiezers. Kopieer deze brief, vul je naam en gemeente in en stuur hem naar de Kamerleden van jouw kieskring. Hun adressen staan op <a href="https://www.dekamer.be" rel="noopener">dekamer.be</a>, bij de lijst van de Kamerleden.</p>
+        <p>Kopieer deze brief, vul je naam en gemeente in en stuur hem naar de Kamerleden van jouw kieskring. Hun adressen staan op <a href="https://www.dekamer.be" rel="noopener">dekamer.be</a>, bij de lijst van de Kamerleden.</p>
         <textarea class="letter" id="letter" readonly rows="11">Geachte volksvertegenwoordiger,
 
 Ons land zit opnieuw zonder regering, omdat er geen akkoord kwam over de begroting. Ik vraag u niet om een partij te kiezen, maar om betere spelregels.
@@ -200,49 +183,34 @@ Met vriendelijke groet,
 [uw gemeente]</textarea>
         <button class="btn small" type="button" data-copy="letter">Kopieer de brief</button><span class="copied" aria-live="polite"></span>
       </article>
-
       <article class="deed">
-        <span class="time">10 minuten</span>
         <h3>Stuur dit naar drie mensen</h3>
-        <p>Een collega, een buur en een familielid. Liefst iemand die anders stemt dan jij. Een beweging zonder leider groeit alleen van mens tot mens.</p>
-        <button class="btn small" type="button" id="share">Deel deze pagina</button><span class="copied" aria-live="polite"></span>
-      </article>
-
-      <article class="deed">
-        <span class="time">1 minuut</span>
-        <h3>Hang de poster op</h3>
-        <p>Aan je raam, op het prikbord op het werk, in de kantine, of als profielfoto. Met QR-code naar deze pagina.</p>
-        <a class="btn small ghost" href="/pers/poster-nl.png" download>Download de poster (A4)</a>
-      </article>
-
-      <article class="deed">
-        <span class="time">Een avond</span>
-        <h3>Organiseer een tafelgesprek</h3>
-        <p>Thuis, in het café of aan het frietkot. Zes tot tien mensen, liefst zo verschillend mogelijk, en één voorstel. Drie vragen:</p>
-        <ol class="small-list">
-          <li>Wat is goed aan dit voorstel?</li>
-          <li>Wat zou er mis kunnen gaan?</li>
-          <li>Wat zouden jullie veranderen?</li>
-        </ol>
-        <p>Stuur jullie antwoorden naar <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Zo worden de teksten beter.</p>
-      </article>
-
-      <article class="deed">
-        <span class="time">Als je iets kent van recht, begroting of politiek</span>
-        <h3>Schrijf mee aan de teksten</h3>
-        <p>Jurist, ambtenaar, begrotingsspecialist, politicoloog of gewoon kritisch? De ontwerpteksten zijn v0.1. Ze worden pas sterk als mensen met kennis ze verbeteren. Doe een voorstel op <a href="https://github.com/Beglium/beglium" rel="noopener">GitHub</a> of mail naar <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
-      </article>
-
-      <article class="deed">
-        <span class="time">Binnenkort</span>
-        <h3>Teken de Kamerpetitie</h3>
-        <p>Zodra de petitie voor de noodrem openstaat op het officiële petitieplatform van de Kamer, vind je de link hier. Wil jij de petitie indienen als burger? Laat het weten via <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
+        <p>Een collega, een buur en een familielid. Liefst iemand die anders stemt dan jij.</p>
+        <p><button class="btn small" type="button" id="share">Deel deze pagina</button><span class="copied" aria-live="polite"></span></p>
+        <p><a href="/pers/poster-nl.png" download>Of hang de poster op (A4)</a></p>
       </article>
     </div>
+  </section>
 
-    <div class="note">
-      <strong>Werk je voor de overheid?</strong> Welkom, je bent het hart van dit verhaal. Doe wel mee als burger, in je eigen tijd. Spreek niet namens je dienst en gebruik geen informatie die je via je werk kent.
-    </div>
+  <section id="critique">
+    <p class="eyebrow">Doe mee · 3</p>
+    <h2>Zie je een fout? Zeg het.</h2>
+    <p>Dit is een eerste versie. Vind je een voorstel slecht, naïef of onhaalbaar? Zeg waarom. Ook kritiek helpt: met de beste opmerkingen maken we versie 2.</p>
+    <form class="join critique" id="critique-form" novalidate>
+      <label for="c-proposal">Over welk voorstel?</label>
+      <select id="c-proposal" name="proposal">
+        <option value="brake">De noodrem</option>
+        <option value="chamber">De Burgerkamer</option>
+        <option value="choices">De vreedzame weg voor grote keuzes</option>
+        <option value="general">Het hele idee</option>
+      </select>
+      <label for="c-text">Wat klopt er niet, of wat kan beter?</label>
+      <textarea id="c-text" name="text" rows="5" maxlength="2000"></textarea>
+      <p class="how">Geen naam nodig, en zet er ook geen persoonlijke gegevens in. We publiceren je tekst niet.</p>
+      <button class="btn" type="submit">Verstuur</button>
+      <p class="formmsg" aria-live="polite"></p>
+    </form>
+    <p class="how">Ken je iets van recht of begrotingen? Je mag ook rechtstreeks meeschrijven op <a href="https://github.com/Beglium/beglium" rel="noopener">GitHub</a> of mailen naar <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</p>
   </section>
 
   <section id="why">
@@ -254,7 +222,7 @@ Met vriendelijke groet,
       <div><strong>652</strong><span>dagen zonder volwaardige regering tussen 2018 en 2020</span></div>
       <div><strong>613</strong><span>dagen formatie in het Brussels Gewest, tot februari 2026</span></div>
     </div>
-    <p>En toch draaide het land al die tijd gewoon door: lonen, scholen, zorg, pensioenen. Dat komt door een automatische piloot: met <strong>voorlopige twaalfden</strong> mag de staat elke maand een twaalfde van het vorige budget uitgeven. Die houden het land draaiende, maar beslissen niets. Wat vastloopt is niet de staat, maar de <strong>particratie</strong>: een handvol partijvoorzitters achter gesloten deuren. <span class="scribble">Democratie is niet verouderd. Onze spelregels wel.</span></p>
+    <p>Het land draait dan op automatische piloot: met <strong>voorlopige twaalfden</strong> mag de staat elke maand een twaalfde van het vorige budget uitgeven. Lonen en pensioenen worden betaald, maar niemand beslist nog iets. Wat vastloopt is niet de staat, maar het overleg tussen een handvol partijvoorzitters. <span class="scribble">Democratie is niet verouderd. Onze spelregels wel.</span></p>
 
     <details class="more">
       <summary>Het Beglische palmares: tijdlijn met bronnen</summary>
@@ -287,29 +255,26 @@ Met vriendelijke groet,
   </section>
 
   <section id="faq">
-    <p class="eyebrow">Maar…</p>
-    <h2 class="small">Vragen die je nu stelt</h2>
-    <details class="more"><summary>Is dit een partij in wording?</summary><div class="inner"><p>Nee, en dat wordt het nooit. Beglium stelt geen kandidaten voor, steunt geen partij en neemt geen standpunt in over beleid. Er is geen leider en geen bestuur. Er zijn alleen teksten, en die zijn van iedereen. Elk parlementslid, van welke partij ook, mag ze overnemen.</p></div></details>
-    <details class="more"><summary>Gaat dit over de splitsing van België?</summary><div class="inner"><p>Nee. Beglium kiest geen uitkomst: niet voor een splitsing, niet tegen. Wat we wel vragen: dat zo'n grote keuze, in welke richting ook, vreedzaam, open en met de burgers gebeurt. Niet in een nachtelijk conclaaf en niet in de straat.</p></div></details>
-    <details class="more"><summary>Is loting niet ondemocratisch?</summary><div class="inner"><p>Integendeel. Gelote burgers zijn een doorsnee van het land: jong en oud, Vlaams, Waals, Brussels en Duitstalig, elk beroep. Het parlement houdt het laatste woord. Loting komt erbij, het vervangt de verkiezingen niet.</p></div></details>
-    <details class="more"><summary>Kunnen gewone burgers een begroting maken?</summary><div class="inner"><p>Met tijd, experts en cijfers: ja. En vandaag maken ook geen begrotingsexperts de keuzes, maar een handvol partijvoorzitters. In ons voorstel toetsen het Planbureau en het Rekenhof elk cijfer.</p></div></details>
-    <details class="more"><summary>Is dit haalbaar?</summary><div class="inner"><p>Ja, langs de wegen die er vandaag al zijn: een wetsvoorstel van eender welk parlementslid, een petitie bij de Kamer, en de lijst van te herziene grondwetsartikelen. Geen revolutie op straat dus, maar wel een revolutie in de spelregels.</p></div></details>
-    <details class="more"><summary>Wie zit hierachter?</summary><div class="inner"><p>Niemand en iedereen. Er is geen oprichter, geen bestuur en geen woordvoerder. Wat telt zijn de teksten. De volledige code van deze site staat openbaar, net als alle teksten.</p></div></details>
+    <p class="eyebrow">Vragen</p>
+    <h2 class="small">Maar…</h2>
+    <details class="more"><summary>Is dit een partij?</summary><div class="inner"><p>Nee, en dat wordt het nooit. Beglium stelt geen kandidaten voor, steunt geen partij en zegt niets over belastingen, migratie of andere beleidskeuzes. Er is geen leider. Elk parlementslid, van welke partij ook, mag de teksten overnemen.</p></div></details>
+    <details class="more"><summary>Gaat dit over de splitsing van België?</summary><div class="inner"><p>Nee. Beglium is niet voor en niet tegen een splitsing. We vragen alleen dat zo'n grote keuze, in welke richting ook, vreedzaam, open en met de burgers gebeurt.</p></div></details>
+    <details class="more"><summary>Is loting niet ondemocratisch?</summary><div class="inner"><p>Nee. Gelote burgers zijn een doorsnee van het land: jong en oud, uit alle landsdelen, elk beroep. Het parlement houdt het laatste woord. Loting komt erbij, het vervangt de verkiezingen niet. In de Duitstalige Gemeenschap en in het Brussels Parlement werken gelote burgers al mee.</p></div></details>
+    <details class="more"><summary>Is dit haalbaar?</summary><div class="inner"><p>Ja, langs de gewone weg: een wetsvoorstel van een parlementslid, een petitie in de Kamer, en een grondwetsherziening. Geen revolutie op straat, wel in de spelregels.</p></div></details>
   </section>
 
   <section id="origin">
-    <p class="eyebrow">Hoe dit werkt</p>
+    <p class="eyebrow">Wie zit hierachter?</p>
     <h2>Van niemand. Van iedereen.</h2>
-    <p>Deze site ging online op de dag dat de regering viel, in drie talen. Zonder partij, zonder subsidie, zonder conclaaf. Elke hoed in de lucht en elke verbeterde zin maakt de beweging.</p>
+    <p>Er is geen oprichter, geen bestuur en geen woordvoerder. Alles staat openbaar: teksten, poster en code zijn publiek domein (CC0). Kopieer, vertaal, verbeter: <a href="https://github.com/Beglium/beglium" rel="noopener">github.com/Beglium/beglium</a></p>
     <div class="principles">
-      <div><strong>100% vreedzaam</strong><p>Geen geweld, geen blokkades, geen haat. Alleen betere voorstellen en een signaal dat niemand nog kan negeren.</p></div>
-      <div><strong>Geen partij, geen standpunt</strong><p>Nooit kandidaten, nooit een standpunt over beleid. Alleen over hoe we beslissen.</p></div>
-      <div><strong>Verbindend</strong><p>Ambtenaren, werknemers, werkgevers, zelfstandigen, studenten en gepensioneerden. Vlaams, Waals, Brussels en Duitstalig.</p></div>
+      <div><strong>100% vreedzaam</strong><p>Geen geweld, geen blokkades, geen haat.</p></div>
+      <div><strong>Geen partij</strong><p>Nooit kandidaten, nooit een standpunt over beleid.</p></div>
+      <div><strong>Voor iedereen</strong><p>Elk beroep, elke leeftijd, elk landsdeel.</p></div>
     </div>
-    <ul class="commons">
-      <li><h3>Alles is van iedereen</h3><p>Teksten, poster, ontwerp en code staan in het publieke domein (CC0). Kopieer, vertaal, verbeter, dien in.</p></li>
-      <li><h3>Iedereen kan het verbeteren</h3><p>Alles staat openbaar. Een fout gezien of een beter voorstel? Dien het in: <a href="https://github.com/Beglium/beglium" rel="noopener">github.com/Beglium/beglium</a></p></li>
-    </ul>
+    <div class="note">
+      <strong>Werk je voor de overheid?</strong> Welkom. Doe wel mee als burger, in je eigen tijd. Spreek niet namens je dienst en gebruik geen informatie die je via je werk kent.
+    </div>
   </section>
 </main>
 
@@ -321,9 +286,10 @@ Met vriendelijke groet,
     <details class="privacy"><summary><strong>Privacyverklaring</strong></summary>
     <ul>
       <li><strong>Wie:</strong> Beglium, een burgerinitiatief. Contact: <a href="mailto:contact@beglium.be">contact@beglium.be</a>.</li>
-      <li><strong>Wat:</strong> bij een hoed je rol, je regio en de acties die je aanvinkt. Geen naam, geen e-mail, geen adres, geen tracking, geen reclamecookies.</li>
-      <li><strong>Waarom:</strong> om te tonen hoeveel mensen meedoen en wat ze doen. Omdat dit iets zegt over je politieke mening, vragen we je uitdrukkelijke toestemming (artikel 9.2.a AVG). Zonder vinkje bewaren we niets.</li>
-      <li><strong>Wie het ziet:</strong> rol en regio zijn openbaar in de lucht, de acties tonen we alleen als totalen. Onze hostingprovider verwerkt de gegevens in onze opdracht; de database staat in de EU.</li>
+      <li><strong>Wat:</strong> bij een hoed je rol en je regio. Geen naam, geen e-mail, geen adres, geen tracking, geen reclamecookies.</li>
+      <li><strong>Opmerkingen:</strong> bij het formulier "Zie je een fout?" je tekst en het voorstel dat je kiest, zonder naam. We lezen ze om de teksten te verbeteren, publiceren ze niet en wissen ze als het initiatief stopt.</li>
+      <li><strong>Waarom:</strong> om te tonen hoeveel mensen meedoen. Omdat dit iets zegt over je politieke mening, vragen we je uitdrukkelijke toestemming (artikel 9.2.a AVG). Zonder vinkje bewaren we niets.</li>
+      <li><strong>Wie het ziet:</strong> rol en regio zijn openbaar in de lucht. Onze hostingprovider verwerkt de gegevens in onze opdracht; de database staat in de EU.</li>
       <li><strong>Hoe lang:</strong> tot je je hoed weghaalt, of tot het initiatief stopt.</li>
       <li><strong>Misbruik:</strong> tegen misbruik bewaren we één dag een onomkeerbare code van je internetadres; de dag erna wordt die gewist. Je browser bewaart alleen je taalkeuze en een sleutel waarmee je je eigen hoed kunt weghalen.</li>
       <li><strong>Je rechten:</strong> inzage, verbetering, verwijdering en intrekking van je toestemming: met de knop op deze pagina of via <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Een klacht kun je indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.</li>
@@ -333,6 +299,6 @@ Met vriendelijke groet,
   </div>
 </footer>
 
-<script src="../assets/app.js?v=309ab944cb"></script>
+<script src="../assets/app.js?v=7956602851"></script>
 </body>
 </html>
