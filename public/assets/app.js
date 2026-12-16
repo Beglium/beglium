@@ -76,6 +76,7 @@
       voteMine: 'jouw stem',
       votes: n => n + (n === 1 ? ' stem' : ' stemmen'),
       unlocked: 'Ontgrendeld',
+      goldLeft: n => 'Nog ' + n + (n === 1 ? ' gouden lint' : ' gouden linten') + ' voor de eerste 100 Beglen.',
       doing: 'Wat de hoeden doen:',
       copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
       countdown: (d, left) => left > 0
@@ -132,6 +133,7 @@
       voteMine: 'votre voix',
       votes: n => n + (n === 1 ? ' voix' : ' voix'),
       unlocked: 'Déverrouillée',
+      goldLeft: n => 'Encore ' + n + (n === 1 ? ' ruban doré' : ' rubans dorés') + ' pour les 100 premiers Begles.',
       doing: 'Ce que font les chapeaux :',
       copiedLetter: 'Copié. Collez la lettre dans un nouveau courriel.',
       countdown: (d, left) => left > 0
@@ -188,6 +190,7 @@
       voteMine: 'Ihre Stimme',
       votes: n => n + (n === 1 ? ' Stimme' : ' Stimmen'),
       unlocked: 'Freigeschaltet',
+      goldLeft: n => 'Noch ' + n + (n === 1 ? ' goldenes Band' : ' goldene Bänder') + ' für die ersten 100 Beglier.',
       doing: 'Was die Hüte tun:',
       copiedLetter: 'Kopiert. Fügen Sie den Brief in eine neue E-Mail ein.',
       countdown: (d, left) => left > 0
@@ -643,7 +646,16 @@
     }
   }
 
-  function refresh() { layout(); updateCounts(); if (reduce) frame(0); }
+  // In the hero: how many golden bands are still to be had (numbers are never reused).
+  function updateGold() {
+    const el = document.getElementById('gold-left');
+    if (!el || DEMO) return;
+    const left = FOUNDING - people.reduce((m, p) => Math.max(m, p.nr || 0), 0);
+    el.hidden = left <= 0;
+    if (left > 0) el.textContent = T.goldLeft(left);
+  }
+
+  function refresh() { layout(); updateCounts(); updateGold(); if (reduce) frame(0); }
 
   canvas.addEventListener('mousemove', e => {
     const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;

@@ -419,3 +419,6 @@ ul.guards li { margin-bottom: 8px; }
 .inner.against dt { font: 400 19px/1.25 var(--poster); margin: 14px 0 6px; }
 .inner.against dt:first-child { margin-top: 4px; }
 .inner.against dd { margin: 0 0 10px; }
+
+/* ---- hero: golden bands still to be had ---- */
+.gold-left { position: relative; display: inline-block; margin: 18px auto 0; font: 700 clamp(20px, 2.6vw, 25px)/1.2 var(--hand); color: #7a5a00; background: rgba(255,255,255,.7); padding: 4px 14px; border-bottom: 4px solid #d9a520; }

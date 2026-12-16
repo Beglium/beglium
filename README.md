@@ -1,6 +1,6 @@
 # Beglium: The Beglian Revolution
 
-*Het moet anders. En beter.* · *Il faut faire autrement. Et mieux.* · *Es geht auch anders. Und besser.*
+*Betere spelregels voor de politiek.* · *De meilleures règles du jeu pour la politique.* · *Bessere Spielregeln für die Politik.*
 
 A peaceful citizens' movement, not a party. We don't want power; we want better rules of the game.
 Beglium takes no position on policy (taxes, migration, the structure of the state), only on how
