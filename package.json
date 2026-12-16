@@ -6,7 +6,7 @@
     "setup": "node -e \"require('fs').existsSync('wrangler.toml')||require('fs').copyFileSync('wrangler.example.toml','wrangler.toml')\"",
     "db:local": "npm run setup && wrangler d1 execute beglium --local --file schema.sql",
     "dev": "npm run setup && wrangler pages dev --port 8788",
-    "stamp": "node scripts/stamp-assets.mjs"
+    "stamp": "node scripts/build-proposals.mjs && node scripts/stamp-assets.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"
