@@ -407,3 +407,9 @@ ul.guards li { margin-bottom: 8px; }
 .logentry dd p { margin: 0 0 6px; }
 .logentry dd ul { margin: 6px 0 8px; padding-left: 20px; }
 .logentry dd li { margin-bottom: 6px; }
+
+/* ---- why 60 days and 101 citizens ---- */
+.inner.why h4 { font: 400 22px/1.15 var(--poster); margin: 14px 0 8px; }
+.inner.why h4:first-child { margin-top: 4px; }
+.inner.why ul { padding-left: 20px; }
+.inner.why li { margin-bottom: 8px; }
