@@ -290,9 +290,6 @@ details.privacy > summary { cursor: pointer; color: var(--cream); }
 details.privacy ul { margin: 10px 0 0; padding-left: 18px; }
 details.privacy li { margin-bottom: 6px; }
 
-/* ---- "satire, and yet not" line in the hero ---- */
-.absurd { position: relative; font: 700 clamp(22px, 3.4vw, 30px)/1.2 var(--hand); color: var(--red); margin: -4px 0 4px; }
-
 /* ---- the ask, right in the hero ---- */
 .ask {
   position: relative; max-width: 640px; margin: 14px auto 0; padding: 12px 16px;

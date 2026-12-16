@@ -2,8 +2,6 @@
 
 *Het moet anders. En beter.* · *Il faut faire autrement. Et mieux.* · *Es geht auch anders. Und besser.*
 
-**Satire. And yet not. As absurd as Belgium itself.**
-
 A peaceful citizens' movement, not a party. We don't want power; we want better rules of the game.
 Beglium takes no position on policy (taxes, migration, the structure of the state), only on how
 decisions are made. Three open proposals, written by citizens, free for any member of parliament to adopt:
