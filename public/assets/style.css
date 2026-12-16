@@ -119,14 +119,6 @@ ol.manifest { list-style: none; counter-reset: m; padding: 0; margin: 26px 0; }
 ol.manifest li { counter-increment: m; position: relative; padding: 0 0 24px 70px; }
 ol.manifest li::before { content: counter(m); position: absolute; left: 0; top: -6px; font: 400 54px/1 var(--poster); color: var(--red); }
 
-.principles { display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--black); margin: 26px 0 34px; }
-.principles div { padding: 18px; }
-.principles div + div { border-left: 3px solid var(--black); }
-.principles div:nth-child(1) { background: var(--black); color: var(--cream); }
-.principles div:nth-child(2) { background: var(--yellow); }
-.principles div:nth-child(3) { background: var(--red); color: #fff; }
-.principles strong { display: block; font: 400 24px/1.1 var(--poster); margin-bottom: 8px; }
-.principles p { font: 15px/1.45 var(--sans); margin: 0; }
 
 ul.commons { list-style: none; padding: 0; margin: 24px 0; }
 ul.commons li { background: #fff; border-left: 5px solid var(--black); padding: 14px 18px; margin-bottom: 10px; }
@@ -276,8 +268,7 @@ ol.quick strong { font-weight: 600; }
   .ticker { white-space: normal; }
 }
 @media (max-width: 640px) {
-  .records, .principles, .fields { grid-template-columns: 1fr; }
-  .principles div + div { border-left: 0; border-top: 3px solid var(--black); }
+  .records, .fields { grid-template-columns: 1fr; }
   .people { grid-template-columns: 1fr; }
   .hat { width: 64px; right: 8%; }
   .country .new { right: -2%; top: -38px; }
@@ -394,3 +385,25 @@ form.vote h4 { font: 700 17px/1.3 var(--sans); margin: 0 0 8px; }
 .vnum { grid-column: 2; font: 13px/1.3 var(--sans); color: var(--muted); }
 .afterjoin { margin-top: 14px; border-top: 2px dashed var(--line); padding-top: 12px; }
 .afterjoin p { margin: 0 0 8px; }
+
+/* ---- how Beglium decides: the constitution of Beglium, and the logbook ---- */
+.constitution { background: #fff; border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--black); padding: 22px 24px 10px; margin: 24px 0 30px; }
+.constitution h3 { font: 400 28px/1.1 var(--poster); margin: 0; }
+.const-sub { font: 700 clamp(20px, 2.6vw, 26px)/1.2 var(--hand); color: var(--red); margin: 2px 0 12px; }
+ol.articles { list-style: none; padding: 0; counter-reset: art; margin: 14px 0 6px; }
+ol.articles li { counter-increment: art; position: relative; padding: 10px 0 10px 64px; border-top: 1px solid var(--line); }
+ol.articles li::before { position: absolute; left: 0; top: 11px; font: 700 13px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--red); }
+ol.articles[data-art] li::before { content: "Art. " counter(art); }
+ul.guards { padding-left: 20px; }
+ul.guards li { margin-bottom: 8px; }
+.back { font: 600 15px/1.4 var(--sans); margin: 22px 0 0; }
+.back a { color: var(--ink); }
+.logentry { background: #fff; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); padding: 18px 22px 8px; margin: 26px 0; }
+.logentry h3 { font: 400 24px/1.15 var(--poster); margin: 2px 0 12px; }
+.log-date { font: 700 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin: 0; }
+.logentry dl { margin: 0; }
+.logentry dt { font: 700 13px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 10px; }
+.logentry dd { margin: 4px 0 8px; }
+.logentry dd p { margin: 0 0 6px; }
+.logentry dd ul { margin: 6px 0 8px; padding-left: 20px; }
+.logentry dd li { margin-bottom: 6px; }

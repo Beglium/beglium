@@ -79,9 +79,9 @@
       doing: 'Wat de hoeden doen:',
       copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
       countdown: (d, left) => left > 0
-        ? 'Dag ' + d + ' zonder volwaardige regering. Over ' + left + (left === 1 ? ' dag' : ' dagen') + ' zou de noodrem trekken.'
-        : left === 0 ? 'Dag ' + d + ' zonder volwaardige regering. Vandaag zou de noodrem trekken.'
-        : 'Dag ' + d + ' zonder volwaardige regering. De noodrem had ' + (-left) + (left === -1 ? ' dag' : ' dagen') + ' geleden moeten trekken.',
+        ? 'Dag ' + d + ' zonder volwaardige regering. Over ' + left + (left === 1 ? ' dag' : ' dagen') + ' zou de noodrem in werking treden.'
+        : left === 0 ? 'Dag ' + d + ' zonder volwaardige regering. Vandaag zou de noodrem in werking treden.'
+        : 'Dag ' + d + ' zonder volwaardige regering. De noodrem had ' + (-left) + (left === -1 ? ' dag' : ' dagen') + ' geleden in werking moeten treden.',
       attacked: n => n === 0 ? 'Nog door niemand aangevallen.' : n + ' keer aangevallen.',
       thanksCritique: 'Ontvangen. Bedankt, dit helpt.',
       needText: 'Schrijf minstens één zin.',
@@ -771,7 +771,9 @@
       const m = st.milestone;
       const pct = Math.round(100 * Math.min(1, m.total / m.target));
       bar.style.width = (m.reached ? 100 : Math.min(99, pct)) + '%';
-      countP.textContent = (m.reached ? T.msReached + ' ' + T.count(m.total) : T.msCount(m.total, m.target)) + ' · ' + gewestLine(m);
+      // hats from abroad count for the total, not for a region: show them, so the numbers add up
+      const abroad = m.total - ['flanders', 'wallonia', 'brussels'].reduce((a, g) => a + m.gewesten[g], 0);
+      countP.textContent = (m.reached ? T.msReached + ' ' + T.count(m.total) : T.msCount(m.total, m.target)) + ' · ' + gewestLine(m) + (abroad > 0 ? ' · ' + T.groups.abroad + ' ' + abroad : '');
       ms1.classList.toggle('done', m.reached);
       if (m.reached) {
         ms2.classList.remove('locked');
