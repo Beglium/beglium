@@ -6,9 +6,20 @@ CREATE TABLE IF NOT EXISTS participants (
   name        TEXT NOT NULL DEFAULT '',
   pledges     TEXT NOT NULL DEFAULT '',   -- what the participant will do, e.g. 'write_mp,share'
   created_at  INTEGER NOT NULL,
-  delete_hash TEXT NOT NULL
+  delete_hash TEXT NOT NULL,
+  nr          INTEGER                     -- Beglier number: 1 for the first hat, never reused
 );
 CREATE INDEX IF NOT EXISTS idx_participants_created ON participants(created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_participants_nr ON participants(nr);
+
+-- One vote per hat per question. Only totals are shown. A removed hat takes its vote with it.
+CREATE TABLE IF NOT EXISTS hat_votes (
+  question   TEXT NOT NULL,
+  hat_id     TEXT NOT NULL,
+  choice     TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (question, hat_id)
+);
 
 -- Citizen poll: only the answer and (optionally) the region. No name, no IP.
 CREATE TABLE IF NOT EXISTS votes (

@@ -1,8 +1,8 @@
 // Server function: /api/participants  (the hats in the sky)
 //
-// GET    -> [{ id, role, region, pledges }]   (cached for 30 s; pledges is a comma-separated list)
-// POST   -> { role, region, pledges?: [..], consent: true, turnstile? } => 201 { id, role, region, pledges, deleteToken }
-// DELETE -> { id, token } => 204
+// GET    -> [{ id, nr, role, region, pledges }]   (cached for 30 s; nr is the Beglier number)
+// POST   -> { role, region, pledges?: [..], consent: true, turnstile? } => 201 { id, nr, role, region, pledges, deleteToken }
+// DELETE -> { id, token } => 204   (the hat's votes go with it)
 //
 // No name and no IP address are stored with a hat, so nobody can pose as someone else.
 
@@ -13,7 +13,7 @@ const MAX_PER_IP_PER_DAY = 25; // offices often share one connection; bots are s
 export async function onRequestGet({ request, env }) {
   return cachedGet(request, 30, async () => {
     const { results } = await env.DB
-      .prepare('SELECT id, role, region, pledges FROM participants ORDER BY created_at LIMIT 50000')
+      .prepare('SELECT id, nr, role, region, pledges FROM participants ORDER BY nr LIMIT 50000')
       .all();
     return results;
   });
@@ -38,12 +38,15 @@ export async function onRequestPost({ request, env }) {
 
   const id = crypto.randomUUID();
   const deleteToken = randomToken();
-  await env.DB.batch([
-    env.DB.prepare('INSERT INTO participants (id, role, region, name, pledges, created_at, delete_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+  // The next Beglier number is taken in the same statement, so two hats never share one.
+  const [ins] = await env.DB.batch([
+    env.DB.prepare('INSERT INTO participants (id, role, region, name, pledges, created_at, delete_hash, nr) ' +
+                   'SELECT ?, ?, ?, ?, ?, ?, ?, COALESCE(MAX(nr), 0) + 1 FROM participants RETURNING nr')
       .bind(id, role, region, '', pledges, Date.now(), await sha256(deleteToken)),
     limit.count()
   ]);
-  return json({ id, role, region, pledges, deleteToken }, 201);
+  const nr = ins.results && ins.results[0] ? ins.results[0].nr : null;
+  return json({ id, nr, role, region, pledges, deleteToken }, 201);
 }
 
 export async function onRequestDelete({ request, env }) {
@@ -54,5 +57,6 @@ export async function onRequestDelete({ request, env }) {
     .bind(body.id, await sha256(body.token))
     .run();
   if (!res.meta || res.meta.changes === 0) return json({ error: 'not_found' }, 404);
+  await env.DB.prepare('DELETE FROM hat_votes WHERE hat_id = ?').bind(body.id).run();
   return new Response(null, { status: 204 });
 }

@@ -9,7 +9,7 @@ decisions are made. Three open proposals, written by citizens, free for any memb
 1. **The emergency brake.** No budget after 60 days? A panel of citizens chosen by lot drafts one,
    the Planning Bureau and the Court of Audit check the numbers, Parliament votes.
 2. **The Citizens' Chamber.** Don't just abolish the Senate; turn it into a chamber of citizens chosen by lot.
-3. **The peaceful path for big choices.** A fixed procedure, with citizens' assemblies and a consultation in
+3. **The open path for big choices.** A fixed procedure, with citizens' assemblies and a consultation in
    every part of the country, before any far-reaching state reform. Beglium does not choose the outcome.
 
 Website: https://beglium.be (Nederlands, Français, Deutsch)
@@ -19,7 +19,8 @@ Nobody's. Everybody's. Everything here is in the public domain (CC0).
 ## What the site does
 
 - **The three proposals** with draft texts (v0.1, open for improvement) and how they could become law:
-  improve the texts, a petition to the Chamber, then the list of constitutional articles open for revision.
+  improve the texts, help the G1000 petition for a permanent Citizens' Council past 25,000 signatures (no petition of our own),
+  then the list of constitutional articles open for revision.
 - **A countdown** to day 60 without a full government: the day the emergency brake would kick in.
 - **Join in, three ways:** put a bowler hat in the sky (only a role and a region, no names, so nobody can
   pose as someone else), write to your MPs with a ready-made letter, or send criticism of a proposal.

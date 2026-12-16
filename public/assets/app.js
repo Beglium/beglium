@@ -53,12 +53,29 @@
     draft:    { nl: n => (n === 1 ? 'helpt de teksten verbeteren' : 'helpen de teksten verbeteren'), fr: n => (n === 1 ? 'aide à améliorer les textes' : 'aident à améliorer les textes'), de: n => (n === 1 ? 'hilft, die Texte zu verbessern' : 'helfen, die Texte zu verbessern') }
   };
 
-  const FEW = 50; // below this the counter speaks of "the first hats"
+  const FEW = 50; // below this the counter speaks of "the first Begliers"
+  const FOUNDING = 100; // the first 100 hats wear a golden band (honour, no extra say)
+  const GOLD = '#d9a520';
 
   const T = {
     nl: {
-      first: n => n === 1 ? 'De eerste hoed' : 'De eerste ' + n + ' hoeden',
+      first: n => n === 1 ? 'De eerste Begl' : 'De eerste ' + n + ' Beglen',
       firstSub: 'Elke hoed telt. Zet de jouwe erbij.',
+      nr: n => 'Begl nr. ' + n,
+      founding: 'stichtend',
+      welcome: n => 'Welkom, Begl nr. ' + n + '. Je hoed zweeft nu mee.',
+      welcomeFounding: ' Je bent een stichtende Begl: je hoed draagt een gouden lint.',
+      shareMe: n => 'Ik ben Begl nr. ' + n + '. België verdient betere spelregels.',
+      msCount: (n, t) => n + ' van ' + t + ' Beglen',
+      msReached: 'Gehaald!',
+      voteTitle: 'Stemming: wat doet Beglium hierna?',
+      voteBtn: 'Stem met mijn hoed',
+      voteNeedHat: 'Alleen Beglen stemmen. Word eerst Begl, hierboven.',
+      votePick: 'Kies eerst een optie.',
+      voteThanks: 'Je stem telt. Je kunt hem veranderen zolang de stemming loopt.',
+      voteMine: 'jouw stem',
+      votes: n => n + (n === 1 ? ' stem' : ' stemmen'),
+      unlocked: 'Ontgrendeld',
       doing: 'Wat de hoeden doen:',
       copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
       countdown: (d, left) => left > 0
@@ -69,9 +86,9 @@
       thanksCritique: 'Ontvangen. Bedankt, dit helpt.',
       needText: 'Schrijf minstens één zin.',
       tooManyCritique: 'Vanop deze verbinding kwam vandaag al genoeg kritiek. Probeer morgen opnieuw.',
-      count: n => n + (n === 1 ? ' hoed in de lucht' : ' hoeden in de lucht'),
+      count: n => n + (n === 1 ? ' Begl' : ' Beglen'),
       split: (r, g) => 'uit ' + r + (r === 1 ? ' rol' : ' verschillende rollen') + ' en ' + g + (g === 1 ? ' regio' : " regio's") + '. Samen één vlag.',
-      empty: 'Nog geen hoeden. Wees de eerste.',
+      empty: 'Nog geen Beglen. Wees de eerste.',
       demo: 'Voorbeeld: geen echte deelnemers',
       anon: 'Anoniem', you: 'jij',
       pickRole: 'Kies je rol', pickRegion: 'Kies je regio',
@@ -98,8 +115,23 @@
       groups: { flanders: 'Vlaanderen', wallonia: 'Wallonië', brussels: 'Brussel', east_belgium: 'Oostbelgië', abroad: 'Buitenland' }
     },
     fr: {
-      first: n => n === 1 ? 'Le premier chapeau' : 'Les ' + n + ' premiers chapeaux',
+      first: n => n === 1 ? 'Le premier Begle' : 'Les ' + n + ' premiers Begles',
       firstSub: 'Chaque chapeau compte. Ajoutez le vôtre.',
+      nr: n => 'Begle n° ' + n,
+      founding: 'fondateur',
+      welcome: n => 'Bienvenue, Begle n° ' + n + '. Votre chapeau flotte avec les autres.',
+      welcomeFounding: ' Vous faites partie des Begles fondateurs : votre chapeau porte un ruban doré.',
+      shareMe: n => 'Je suis Begle n° ' + n + '. La Belgique mérite de meilleures règles du jeu.',
+      msCount: (n, t) => n + ' sur ' + t + ' Begles',
+      msReached: 'Atteinte !',
+      voteTitle: 'Vote : que fait Beglium ensuite ?',
+      voteBtn: 'Voter avec mon chapeau',
+      voteNeedHat: 'Seuls les Begles votent. Devenez d\'abord Begle, ci-dessus.',
+      votePick: 'Choisissez d\'abord une option.',
+      voteThanks: 'Votre voix compte. Vous pouvez la changer tant que le vote est ouvert.',
+      voteMine: 'votre voix',
+      votes: n => n + (n === 1 ? ' voix' : ' voix'),
+      unlocked: 'Déverrouillée',
       doing: 'Ce que font les chapeaux :',
       copiedLetter: 'Copié. Collez la lettre dans un nouveau courriel.',
       countdown: (d, left) => left > 0
@@ -110,9 +142,9 @@
       thanksCritique: 'Reçu. Merci, cela nous aide.',
       needText: 'Écrivez au moins une phrase.',
       tooManyCritique: 'Assez de critiques sont déjà venues de cette connexion aujourd\'hui. Réessayez demain.',
-      count: n => n + (n === 1 ? ' chapeau dans le ciel' : ' chapeaux dans le ciel'),
+      count: n => n + (n === 1 ? ' Begle' : ' Begles'),
       split: (r, g) => 'de ' + r + (r === 1 ? ' rôle' : ' rôles différents') + ' et ' + g + (g === 1 ? ' région' : ' régions') + '. Ensemble, un seul drapeau.',
-      empty: 'Pas encore de chapeaux. Soyez le premier.',
+      empty: 'Pas encore de Begles. Soyez le premier.',
       demo: 'Exemple : pas de vrais participants',
       anon: 'Anonyme', you: 'vous',
       pickRole: 'Votre rôle', pickRegion: 'Votre région',
@@ -139,8 +171,23 @@
       groups: { flanders: 'Flandre', wallonia: 'Wallonie', brussels: 'Bruxelles', east_belgium: 'Cantons de l\'Est', abroad: 'Étranger' }
     },
     de: {
-      first: n => n === 1 ? 'Der erste Hut' : 'Die ersten ' + n + ' Hüte',
+      first: n => n === 1 ? 'Der erste Beglier' : 'Die ersten ' + n + ' Beglier',
       firstSub: 'Jeder Hut zählt. Setzen Sie Ihren dazu.',
+      nr: n => 'Beglier Nr. ' + n,
+      founding: 'Gründungsmitglied',
+      welcome: n => 'Willkommen, Beglier Nr. ' + n + '. Ihr Hut schwebt jetzt mit.',
+      welcomeFounding: ' Sie gehören zu den ersten 100: Ihr Hut trägt ein goldenes Band.',
+      shareMe: n => 'Ich bin Beglier Nr. ' + n + '. Belgien verdient bessere Spielregeln.',
+      msCount: (n, t) => n + ' von ' + t + ' Begliern',
+      msReached: 'Erreicht!',
+      voteTitle: 'Abstimmung: Was tut Beglium als Nächstes?',
+      voteBtn: 'Mit meinem Hut abstimmen',
+      voteNeedHat: 'Nur Beglier stimmen ab. Werden Sie zuerst Beglier, weiter oben.',
+      votePick: 'Wählen Sie zuerst eine Option.',
+      voteThanks: 'Ihre Stimme zählt. Sie können sie ändern, solange die Abstimmung läuft.',
+      voteMine: 'Ihre Stimme',
+      votes: n => n + (n === 1 ? ' Stimme' : ' Stimmen'),
+      unlocked: 'Freigeschaltet',
       doing: 'Was die Hüte tun:',
       copiedLetter: 'Kopiert. Fügen Sie den Brief in eine neue E-Mail ein.',
       countdown: (d, left) => left > 0
@@ -151,9 +198,9 @@
       thanksCritique: 'Angekommen. Danke, das hilft.',
       needText: 'Schreiben Sie mindestens einen Satz.',
       tooManyCritique: 'Von dieser Verbindung kam heute schon genug Kritik. Bitte morgen erneut versuchen.',
-      count: n => n + (n === 1 ? ' Hut am Himmel' : ' Hüte am Himmel'),
+      count: n => n + ' Beglier',
       split: (r, g) => 'aus ' + r + (r === 1 ? ' Rolle' : ' verschiedenen Rollen') + ' und ' + g + (g === 1 ? ' Region' : ' Regionen') + '. Zusammen eine Flagge.',
-      empty: 'Noch keine Hüte. Seien Sie der Erste.',
+      empty: 'Noch keine Beglier. Seien Sie der Erste.',
       demo: 'Beispiel: keine echten Teilnehmer',
       anon: 'Anonym', you: 'Sie',
       pickRole: 'Ihre Rolle', pickRegion: 'Ihre Region',
@@ -252,7 +299,7 @@
       let x = r() * 100, role = roles[0];
       for (let k = 0; k < roles.length; k++) { x -= weights[k]; if (x <= 0) { role = roles[k]; break; } }
       const pledges = Object.keys(PLEDGES).filter(() => r() < 0.3).join(',');
-      out.push({ id: 'demo' + i, role, region: regions[Math.floor(r() * regions.length)], pledges });
+      out.push({ id: 'demo' + i, nr: i + 1, role, region: regions[Math.floor(r() * regions.length)], pledges });
     }
     return out;
   }
@@ -488,7 +535,7 @@
     hats = people.map((p, i) => {
       const r = rng(hash(p.id));
       const band = i % 3;
-      return { p, band, color: FLAG[band], x: 20 + band * bandW + 12 + r() * (bandW - 24), y: 92 + r() * (H - 118), ph: r() * Math.PI * 2, s: p.id === meId ? size * 1.7 : size };
+      return { p, band, color: FLAG[band], gold: p.nr > 0 && p.nr <= FOUNDING, x: 20 + band * bandW + 12 + r() * (bandW - 24), y: 92 + r() * (H - 118), ph: r() * Math.PI * 2, s: p.id === meId ? size * 1.7 : size };
     });
     // Every hat gets a line to the nearest hat with a *different* role:
     // those who differ get connected. A grid keeps it fast.
@@ -516,7 +563,7 @@
     return reduce ? [h.x, h.y] : [h.x + Math.sin(t / 2400 + h.ph) * 3, h.y + Math.cos(t / 1900 + h.ph) * 4];
   }
 
-  function drawHat(x, y, s, color, isMe, isHover) {
+  function drawHat(x, y, s, color, isMe, isHover, gold) {
     ctx.save(); ctx.translate(x, y);
     const k = s / 20;
     ctx.scale(k, k);
@@ -524,7 +571,12 @@
     ctx.fillStyle = color; ctx.fill();
     ctx.beginPath(); ctx.moveTo(-12, 6); ctx.bezierCurveTo(-12, -12, -7, -16, 0, -16); ctx.bezierCurveTo(7, -16, 12, -12, 12, 6); ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(-11.6, 0, 23.2, 3);
+    if (gold) {
+      ctx.fillStyle = GOLD; ctx.fillRect(-11.6, -1, 23.2, 4.5);
+      if (color === '#f6c700') { ctx.lineWidth = 0.8; ctx.strokeStyle = '#111'; ctx.strokeRect(-11.6, -1, 23.2, 4.5); }
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(-11.6, 0, 23.2, 3);
+    }
     if (color === '#f6c700' || isHover || isMe) {
       ctx.lineWidth = isMe || isHover ? 2.2 : 1.2; ctx.strokeStyle = '#111';
       ctx.beginPath(); ctx.ellipse(0, 6, 19, 4, 0, 0, Math.PI * 2); ctx.stroke();
@@ -548,7 +600,7 @@
     hats.forEach(h => {
       const [x, y] = pos(h, t);
       h.cx = x; h.cy = y;
-      drawHat(x, y, h.s, h.color, h.p.id === meId, h === hover);
+      drawHat(x, y, h.s, h.color, h.p.id === meId, h === hover, h.gold);
       if (h.p.id === meId) {
         ctx.font = '700 22px Caveat, "Segoe Print", cursive'; ctx.fillStyle = '#d7262b'; ctx.textAlign = 'center';
         ctx.fillText(T.you, x, y - h.s * 1.1);
@@ -600,7 +652,8 @@
     hover = best;
     if (best) {
       const p = best.p;
-      tip.textContent = (ROLES[p.role] ? ROLES[p.role][LANG] : '') + ' · ' + (REGIONS[p.region] ? REGIONS[p.region][LANG] : '');
+      tip.textContent = (p.nr ? T.nr(p.nr) + (p.nr <= FOUNDING ? ' (' + T.founding + ')' : '') + ' · ' : '') +
+        (ROLES[p.role] ? ROLES[p.role][LANG] : '') + ' · ' + (REGIONS[p.region] ? REGIONS[p.region][LANG] : '');
       tip.style.left = best.cx + 'px'; tip.style.top = (best.cy - best.s) + 'px'; tip.style.display = 'block';
     } else tip.style.display = 'none';
     if (reduce) frame(0);
@@ -626,15 +679,24 @@
     removeBtn.style.cssText = 'background:none;border:0;padding:0;margin-top:12px;font:15px var(--sans);color:var(--muted);text-decoration:underline;cursor:pointer';
     removeBtn.hidden = true;
     msg.after(removeBtn);
-    form.syncRemove = () => { removeBtn.hidden = !(meId && people.some(p => p.id === meId)); };
+    const after = document.getElementById('afterjoin');
+    form.syncRemove = () => {
+      const has = !!(meId && people.some(p => p.id === meId));
+      removeBtn.hidden = !has;
+      if (after) after.hidden = !has;
+      if (window.begliumVote) window.begliumVote();
+    };
 
     removeBtn.addEventListener('click', async () => {
       try {
         await Store.remove(meId, localStorage.getItem(TOKEN_KEY) || '');
+        const gone = people.find(p => p.id === meId);
         people = people.filter(p => p.id !== meId);
         meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
+        Object.keys(localStorage).filter(k => k.startsWith('beglium.hatvote.')).forEach(k => localStorage.removeItem(k)); // the hat's votes went with it
         refresh(); form.syncRemove();
         msg.textContent = T.removed;
+        if (window.begliumMilestone) window.begliumMilestone(-1, gone && gone.region);
       } catch (err) { msg.textContent = T.error; }
     });
 
@@ -647,13 +709,15 @@
       try {
         const pledges = [...form.querySelectorAll('[name=pledge]:checked')].map(i => i.value);
         const saved = await Store.add({ role, region, pledges, turnstile: turnstileToken(form) });
-        const rec = { id: saved.id, role: saved.role, region: saved.region, pledges: Array.isArray(saved.pledges) ? saved.pledges.join(',') : (saved.pledges || pledges.join(',')) };
+        const nr = saved.nr || (people.reduce((m, p) => Math.max(m, p.nr || 0), 0) + 1);
+        const rec = { id: saved.id, nr, role: saved.role, region: saved.region, pledges: Array.isArray(saved.pledges) ? saved.pledges.join(',') : (saved.pledges || pledges.join(',')) };
         meId = saved.id; localStorage.setItem(ME_KEY, meId);
         if (saved.deleteToken) localStorage.setItem(TOKEN_KEY, saved.deleteToken);
         localStorage.setItem(MINE_KEY, JSON.stringify(Object.assign({ t: Date.now() }, rec)));
         people.push(rec);
         refresh(); form.syncRemove();
-        msg.textContent = T.thanks;
+        if (window.begliumMilestone) window.begliumMilestone(+1, region);
+        msg.textContent = T.welcome(nr) + (nr <= FOUNDING ? T.welcomeFounding : '');
         box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
         turnstileReset(form);
@@ -671,6 +735,126 @@
       share.nextElementSibling.textContent = T.copied;
     } catch (e) { /* user cancelled */ }
   });
+
+  const shareMe = document.getElementById('share-me');
+  if (shareMe) shareMe.addEventListener('click', async () => {
+    const me = people.find(p => p.id === meId);
+    if (!me || !me.nr) return;
+    const url = location.origin + '/' + LANG + '/';
+    const text = T.shareMe(me.nr);
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
+      await navigator.clipboard.writeText(text + ' ' + url);
+      shareMe.nextElementSibling.textContent = T.copied;
+    } catch (e) { /* user cancelled */ }
+  });
+
+  /* ---------- milestones and the Begliers' vote ----------
+   * GET /api/vote gives the milestone status and, once milestone 1 is reached, the question.
+   * A hat votes with the token it got when it was placed. ?demo shows a reached milestone
+   * and a sample vote, clearly marked as an example. */
+  (function milestones() {
+    const wrap = document.getElementById('milestones');
+    if (!wrap) return;
+    const VOTE_API = API ? '/api/vote' : '';
+    const bar = wrap.querySelector('#ms1 .ms-bar i');
+    const countP = wrap.querySelector('#ms1 .ms-count');
+    const ms1 = wrap.querySelector('#ms1'), ms2 = wrap.querySelector('#ms2');
+    const vform = document.getElementById('vote-form');
+    let st = null;
+
+    function gewestLine(m) {
+      return ['flanders', 'wallonia', 'brussels'].map(g => T.groups[g] + ' ' + m.gewesten[g] + (m.reached ? '' : '/' + m.perGewest)).join(' · ');
+    }
+
+    function renderMilestone() {
+      const m = st.milestone;
+      const pct = Math.round(100 * Math.min(1, m.total / m.target));
+      bar.style.width = (m.reached ? 100 : Math.min(99, pct)) + '%';
+      countP.textContent = (m.reached ? T.msReached + ' ' + T.count(m.total) : T.msCount(m.total, m.target)) + ' · ' + gewestLine(m);
+      ms1.classList.toggle('done', m.reached);
+      if (m.reached) {
+        ms2.classList.remove('locked');
+        const tag = ms2.querySelector('.ms-tag');
+        if (tag && !tag.dataset.unlocked) { tag.dataset.unlocked = '1'; tag.querySelector('.lock').textContent = '🔓'; tag.querySelector('.sr').textContent = T.unlocked; }
+      }
+    }
+
+    const MYVOTE = q => 'beglium.hatvote.' + q;
+
+    function renderVote() {
+      const v = st.vote;
+      if (!v || !v.open || !vform) { if (vform) vform.hidden = true; return; }
+      ms2.classList.remove('locked');
+      const mine = localStorage.getItem(MYVOTE(v.id));
+      const hasHat = !!(meId && people.some(p => p.id === meId));
+      const total = Object.values(v.counts).reduce((a, b) => a + b, 0);
+      vform.innerHTML = '';
+      const h = document.createElement('h4'); h.textContent = T.voteTitle; vform.appendChild(h);
+      if (DEMO) { const d = document.createElement('p'); d.className = 'demo-inline'; d.textContent = T.demo; vform.appendChild(d); }
+      v.options.forEach(o => {
+        const n = v.counts[o.id] || 0, pc = total ? Math.round(100 * n / total) : 0;
+        const lab = document.createElement('label'); lab.className = 'vopt';
+        const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'choice'; inp.value = o.id; inp.checked = mine === o.id; inp.disabled = !hasHat;
+        const txt = document.createElement('span'); txt.className = 'vtxt'; txt.textContent = o[LANG] || o.nl;
+        const meter = document.createElement('span'); meter.className = 'vbar'; const fill = document.createElement('i'); fill.style.width = pc + '%'; meter.appendChild(fill);
+        const num = document.createElement('span'); num.className = 'vnum'; num.textContent = T.votes(n) + (mine === o.id ? ' · ' + T.voteMine : '');
+        lab.append(inp, txt, meter, num);
+        vform.appendChild(lab);
+      });
+      const btn = document.createElement('button'); btn.className = 'btn small'; btn.type = 'submit'; btn.textContent = T.voteBtn; btn.disabled = !hasHat;
+      const msg = document.createElement('p'); msg.className = 'formmsg'; msg.setAttribute('aria-live', 'polite');
+      if (!hasHat) msg.textContent = T.voteNeedHat;
+      vform.append(btn, msg);
+      vform.hidden = false;
+    }
+
+    function render() { if (!st) return; renderMilestone(); renderVote(); }
+    window.begliumVote = render;
+    // keep the bar in step when this visitor joins or leaves (the API is cached for 30 s)
+    window.begliumMilestone = (delta, region) => {
+      if (!st) return;
+      const m = st.milestone;
+      m.total = Math.max(0, m.total + delta);
+      const GEW = { antwerp: 'flanders', limburg: 'flanders', east_flanders: 'flanders', west_flanders: 'flanders', flemish_brabant: 'flanders', brussels: 'brussels', walloon_brabant: 'wallonia', hainaut: 'wallonia', liege: 'wallonia', luxembourg: 'wallonia', namur: 'wallonia', east_belgium: 'wallonia' };
+      if (GEW[region]) m.gewesten[GEW[region]] = Math.max(0, m.gewesten[GEW[region]] + delta);
+      render();
+    };
+
+    if (vform) vform.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = st && st.vote; if (!v) return;
+      const msg = vform.querySelector('.formmsg');
+      const pick = vform.querySelector('input[name=choice]:checked');
+      if (!pick) { msg.textContent = T.votePick; return; }
+      const prev = localStorage.getItem(MYVOTE(v.id));
+      try {
+        if (VOTE_API && !DEMO) {
+          const r = await fetch(VOTE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hat: meId, token: localStorage.getItem(TOKEN_KEY) || '', choice: pick.value }) });
+          if (!r.ok) throw await failure(r);
+        }
+        if (prev && v.counts[prev] > 0) v.counts[prev]--;
+        v.counts[pick.value] = (v.counts[pick.value] || 0) + 1;
+        localStorage.setItem(MYVOTE(v.id), pick.value);
+        renderVote();
+        vform.querySelector('.formmsg').textContent = T.voteThanks;
+      } catch (err) { msg.textContent = err.code === 'no_hat' ? T.voteNeedHat : T.error; }
+    });
+
+    (async () => {
+      if (DEMO) {
+        st = { milestone: { target: 100, perGewest: 10, total: 400, gewesten: { flanders: 212, wallonia: 131, brussels: 41 }, reached: true },
+          vote: { id: 'demo', open: true, counts: { a: 143, b: 97, c: 61 }, options: [
+            { id: 'a', nl: 'Voorbeeldoptie A', fr: 'Option d\'exemple A', de: 'Beispieloption A' },
+            { id: 'b', nl: 'Voorbeeldoptie B', fr: 'Option d\'exemple B', de: 'Beispieloption B' },
+            { id: 'c', nl: 'Voorbeeldoptie C', fr: 'Option d\'exemple C', de: 'Beispieloption C' }] } };
+      } else if (VOTE_API) {
+        try { const r = await fetch(VOTE_API); if (r.ok) st = await r.json(); } catch (e) { /* offline */ }
+      }
+      if (!st) { wrap.hidden = true; return; }
+      render();
+    })();
+  })();
 
   /* ---------- copy buttons (e.g. the letter to MPs) ---------- */
   document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
@@ -692,7 +876,7 @@
       let mineRec = null;
       try { mineRec = JSON.parse(localStorage.getItem(MINE_KEY) || 'null'); } catch (e) { /* ignore */ }
       if (mineRec && mineRec.id === meId && Date.now() - mineRec.t < 5 * 60 * 1000) {
-        people.push({ id: mineRec.id, role: mineRec.role, region: mineRec.region, pledges: mineRec.pledges || '' });
+        people.push({ id: mineRec.id, nr: mineRec.nr, role: mineRec.role, region: mineRec.region, pledges: mineRec.pledges || '' });
       } else {
         meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
       }
