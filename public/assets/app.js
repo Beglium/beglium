@@ -76,6 +76,13 @@
       voteMine: 'jouw stem',
       votes: n => n + (n === 1 ? ' stem' : ' stemmen'),
       unlocked: 'Ontgrendeld',
+      cardIam: 'Ik ben',
+      cardNr: n => 'Begl nr. ' + n,
+      cardFounding: 'Stichtende Begl · gouden lint',
+      cardSlogan: 'Betere spelregels voor de politiek.',
+      cardJoin: 'Eén hoed, één stem. Word ook Begl:',
+      cardFile: 'begl',
+      cardAlt: n => 'Jouw beeld: Begl nr. ' + n,
       goldLeft: n => 'Nog ' + n + (n === 1 ? ' gouden lint' : ' gouden linten') + ' voor de eerste 100 Beglen.',
       doing: 'Wat de hoeden doen:',
       copiedLetter: 'Gekopieerd. Plak de brief in een nieuwe mail.',
@@ -133,6 +140,13 @@
       voteMine: 'votre voix',
       votes: n => n + (n === 1 ? ' voix' : ' voix'),
       unlocked: 'Déverrouillée',
+      cardIam: 'Je suis',
+      cardNr: n => 'Begle n° ' + n,
+      cardFounding: 'Begle fondateur · ruban doré',
+      cardSlogan: 'De meilleures règles du jeu pour la politique.',
+      cardJoin: 'Un chapeau, une voix. Devenez Begle aussi :',
+      cardFile: 'begle',
+      cardAlt: n => 'Votre image : Begle n° ' + n,
       goldLeft: n => 'Encore ' + n + (n === 1 ? ' ruban doré' : ' rubans dorés') + ' pour les 100 premiers Begles.',
       doing: 'Ce que font les chapeaux :',
       copiedLetter: 'Copié. Collez la lettre dans un nouveau courriel.',
@@ -190,6 +204,13 @@
       voteMine: 'Ihre Stimme',
       votes: n => n + (n === 1 ? ' Stimme' : ' Stimmen'),
       unlocked: 'Freigeschaltet',
+      cardIam: 'Ich bin',
+      cardNr: n => 'Beglier Nr. ' + n,
+      cardFounding: 'Gründungs-Beglier · goldenes Band',
+      cardSlogan: 'Bessere Spielregeln für die Politik.',
+      cardJoin: 'Ein Hut, eine Stimme. Werden Sie auch Beglier:',
+      cardFile: 'beglier',
+      cardAlt: n => 'Ihr Bild: Beglier Nr. ' + n,
       goldLeft: n => 'Noch ' + n + (n === 1 ? ' goldenes Band' : ' goldene Bänder') + ' für die ersten 100 Beglier.',
       doing: 'Was die Hüte tun:',
       copiedLetter: 'Kopiert. Fügen Sie den Brief in eine neue E-Mail ein.',
@@ -696,6 +717,7 @@
       const has = !!(meId && people.some(p => p.id === meId));
       removeBtn.hidden = !has;
       if (after) after.hidden = !has;
+      if (has && window.begliumCard) window.begliumCard();
       if (window.begliumVote) window.begliumVote();
     };
 
@@ -748,16 +770,99 @@
     } catch (e) { /* user cancelled */ }
   });
 
+  /* ---------- your own Begl image ----------
+   * Drawn on this device with a canvas: nothing is sent to the server.
+   * Square (1080 x 1080), so it fits WhatsApp, Instagram, Facebook and LinkedIn. */
   const shareMe = document.getElementById('share-me');
+  const cardImg = document.getElementById('card-img');
+  const cardDl = document.getElementById('card-dl');
+  const cardDetails = document.getElementById('card-details');
+  let cardBlob = null;
+
+  function cardHat(c, x, y, k, gold) {
+    c.save(); c.translate(x, y); c.scale(k, k);
+    c.fillStyle = '#111';
+    c.beginPath(); c.ellipse(0, 6, 19, 4, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.moveTo(-12, 6); c.bezierCurveTo(-12, -12, -7, -16, 0, -16); c.bezierCurveTo(7, -16, 12, -12, 12, 6); c.closePath(); c.fill();
+    if (gold) { c.fillStyle = GOLD; c.fillRect(-11.6, -0.6, 23.2, 3.6); }
+    else { ['#111', '#f6c700', '#d7262b'].forEach((col, i) => { c.fillStyle = col; c.fillRect(-11.6 + i * 23.2 / 3, -0.6, 23.2 / 3, 3.6); }); }
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(-11.6, -1.1, 23.2, 0.5); c.fillRect(-11.6, 3.0, 23.2, 0.5);
+    c.restore();
+  }
+
+  function cardCloud(c, x, y, w) {
+    c.fillStyle = 'rgba(255,255,255,.92)';
+    c.beginPath(); c.roundRect(x, y, w, w * 0.28, w * 0.14); c.fill();
+    c.beginPath(); c.arc(x + w * 0.32, y + w * 0.02, w * 0.2, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(x + w * 0.6, y + w * 0.06, w * 0.15, 0, Math.PI * 2); c.fill();
+  }
+
+  function fitFont(c, text, weight, family, size, maxW) {
+    do { c.font = weight + ' ' + size + 'px ' + family; size -= 2; } while (c.measureText(text).width > maxW && size > 12);
+  }
+
+  async function drawCard(me, details) {
+    try {
+      await Promise.all(['400 100px "Abril Fatface"', '700 60px Caveat', '400 40px "Source Serif 4"', '600 40px "Source Serif 4"'].map(f => document.fonts.load(f)));
+    } catch (e) { /* fall back to system fonts */ }
+    const S = 1080, cv = document.createElement('canvas'); cv.width = S; cv.height = S;
+    const c = cv.getContext('2d');
+    const sky = c.createLinearGradient(0, 0, 0, S); sky.addColorStop(0, '#6f9fd0'); sky.addColorStop(1, '#c9dff2');
+    c.fillStyle = sky; c.fillRect(0, 0, S, S);
+    cardCloud(c, 60, 140, 230); cardCloud(c, 830, 190, 200); cardCloud(c, 70, 690, 150);
+    const founding = me.nr <= FOUNDING;
+    cardHat(c, S / 2, 320, 15, founding);
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillStyle = '#d7262b'; c.font = '700 66px Caveat, "Segoe Print", cursive';
+    c.fillText(T.cardIam, S / 2, 545);
+    c.fillStyle = '#111'; fitFont(c, T.cardNr(me.nr), '400', '"Abril Fatface", Georgia, serif', 132, 960);
+    c.fillText(T.cardNr(me.nr), S / 2, 675);
+    let y = 675;
+    if (founding) {
+      c.fillStyle = '#8a6400'; c.font = '700 52px Caveat, "Segoe Print", cursive';
+      y += 72; c.fillText(T.cardFounding, S / 2, y);
+    }
+    if (details) {
+      c.fillStyle = '#1a1a1a'; c.font = '400 38px "Source Serif 4", Georgia, serif';
+      y += 62; c.fillText((ROLES[me.role] ? ROLES[me.role][LANG] : '') + ' · ' + (REGIONS[me.region] ? REGIONS[me.region][LANG] : ''), S / 2, y);
+    }
+    c.fillStyle = '#1a1a1a'; fitFont(c, T.cardSlogan, '600', '"Source Serif 4", Georgia, serif', 48, 960);
+    c.fillText(T.cardSlogan, S / 2, 905);
+    fitFont(c, T.cardJoin, '400', '"Source Serif 4", Georgia, serif', 36, 960); c.fillText(T.cardJoin, S / 2, 962);
+    c.fillStyle = '#d7262b'; c.font = '700 46px system-ui, "Segoe UI", sans-serif'; c.fillText('beglium.be', S / 2, 1022);
+    ['#111', '#f6c700', '#d7262b'].forEach((col, i) => { c.fillStyle = col; c.fillRect(i * S / 3, S - 26, S / 3 + 1, 26); });
+    return new Promise(res => cv.toBlob(res, 'image/png'));
+  }
+
+  async function renderCard() {
+    const me = people.find(p => p.id === meId);
+    if (!cardImg || !me || !me.nr) return;
+    cardBlob = await drawCard(me, cardDetails && cardDetails.checked);
+    if (!cardBlob) return;
+    if (cardImg.dataset.url) URL.revokeObjectURL(cardImg.dataset.url);
+    const url = URL.createObjectURL(cardBlob);
+    cardImg.src = url; cardImg.dataset.url = url; cardImg.alt = T.cardAlt(me.nr);
+    if (cardDl) { cardDl.href = url; cardDl.download = T.cardFile + '-' + me.nr + '.png'; }
+  }
+  window.begliumCard = renderCard;
+  if (cardDetails) cardDetails.addEventListener('change', renderCard);
+
   if (shareMe) shareMe.addEventListener('click', async () => {
     const me = people.find(p => p.id === meId);
     if (!me || !me.nr) return;
+    const note = shareMe.parentElement.querySelector('.copied');
     const url = location.origin + '/' + LANG + '/';
     const text = T.shareMe(me.nr);
     try {
+      if (!cardBlob) await renderCard();
+      const file = cardBlob ? new File([cardBlob], T.cardFile + '-' + me.nr + '.png', { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: text + ' ' + url });
+        return;
+      }
       if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
       await navigator.clipboard.writeText(text + ' ' + url);
-      shareMe.nextElementSibling.textContent = T.copied;
+      if (note) note.textContent = T.copied;
     } catch (e) { /* user cancelled */ }
   });
 

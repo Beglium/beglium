@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=7927ec83ed">
+<link rel="stylesheet" href="../assets/style.css?v=cba9cd8ee9">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -233,7 +233,14 @@
       <button class="btn" type="submit">Devenir Begle</button>
       <p class="formmsg" aria-live="polite"></p>
       <div class="afterjoin" id="afterjoin" hidden>
-        <p><button class="btn small" type="button" id="share-me">Partagez votre numéro</button><span class="copied" aria-live="polite"></span></p>
+        <div class="card-wrap">
+          <img id="card-img" alt="Votre image" width="1080" height="1080">
+          <div>
+            <label class="card-opt"><input type="checkbox" id="card-details"> Ajouter mon rôle et ma région</label>
+            <p><button class="btn small" type="button" id="share-me">Partagez votre image</button> <a class="card-dl" id="card-dl" href="#" download>Télécharger</a><span class="copied" aria-live="polite"></span></p>
+            <p class="how">L'image est créée sur votre propre appareil. Rien n'est envoyé à notre serveur.</p>
+          </div>
+        </div>
         <p><strong>Étape suivante :</strong> signez aussi la <a href="https://petitions.lachambre.be/fr/petitions/562025-202677-proposition-visant-creer-un-conseil-citoyen-permanent" rel="noopener">pétition du G1000</a> pour un Conseil citoyen permanent. Celle-là est une vraie signature.</p>
       </div>
     </form>
@@ -402,6 +409,6 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
   </div>
 </footer>
 
-<script src="../assets/app.js?v=27ebc2fd6d"></script>
+<script src="../assets/app.js?v=25bc3dc7d1"></script>
 </body>
 </html>
