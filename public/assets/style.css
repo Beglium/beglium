@@ -441,3 +441,7 @@ article.prop.prop-n3 { box-shadow: 8px 8px 0 var(--red); }
 .critique-link { color: var(--cream); margin-left: 14px; }
 ul.others { padding-left: 20px; }
 ul.others li { margin-bottom: 10px; }
+
+/* ---- hero: the second slogan on its own line ---- */
+.ask-slogan { display: block; margin-top: 6px; font: 700 clamp(24px, 3vw, 30px)/1.15 var(--hand); color: var(--red); }
+main.single .back { margin-bottom: 20px; }

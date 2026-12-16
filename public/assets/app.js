@@ -752,7 +752,8 @@
         refresh(); form.syncRemove();
         if (window.begliumMilestone) window.begliumMilestone(+1, region);
         msg.textContent = T.welcome(nr) + (nr <= FOUNDING ? T.welcomeFounding : '');
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Show the welcome, with your own image to share right below it (on a phone the sky is far above).
+        msg.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         turnstileReset(form);
         msg.textContent = err.status === 429 ? T.tooMany : err.code === 'invalid_name' ? T.badName : err.code === 'bot_check' ? T.botCheck : T.error;
