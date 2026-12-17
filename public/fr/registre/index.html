@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le registre des chapeaux · Beglium</title>
-<meta name="description" content="Chaque numéro de Begle, public et pour toujours. Avec une chaîne que personne ne peut modifier en douce, et une preuve que votre numéro est bien le vôtre.">
+<meta name="description" content="Chaque numéro de Begle, public et pour toujours. Avec une chaîne où chaque modification se voit, et une preuve que votre numéro est bien le vôtre.">
 <link rel="alternate" hreflang="nl" href="../../nl/register/">
 <link rel="alternate" hreflang="de" href="../../de/register/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beglium">
 <meta property="og:url" content="https://beglium.be/fr/registre/">
 <meta property="og:title" content="Le registre des chapeaux · Beglium">
-<meta property="og:description" content="Chaque numéro de Begle, public et pour toujours. Avec une chaîne que personne ne peut modifier en douce, et une preuve que votre numéro est bien le vôtre.">
+<meta property="og:description" content="Chaque numéro de Begle, public et pour toujours. Avec une chaîne où chaque modification se voit, et une preuve que votre numéro est bien le vôtre.">
 <meta property="og:image" content="https://beglium.be/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://beglium.be/fr/registre/">
@@ -45,8 +45,9 @@
       <li>Un chapeau retiré reste inscrit comme « retiré ». Ainsi, personne ne reçoit jamais un numéro qui appartenait déjà à quelqu'un d'autre.</li>
     </ul>
 
-    <h3>Pourquoi personne ne peut le modifier en douce</h3>
+    <h3>Pourquoi une modification se voit toujours</h3>
     <p>Chaque ligne contient l'empreinte (un hash) de la ligne précédente. Qui modifie une ancienne ligne change toutes les empreintes suivantes. Cette page vérifie toute la chaîne dans votre navigateur, et compare le site avec la copie sur GitHub.</p>
+    <p>Cela vaut à partir du moment où une ligne figure sur GitHub, donc après la publication de la nuit. Chaque version y reçoit aussi un horodatage dans la blockchain Bitcoin (via <a href="https://opentimestamps.org" rel="noopener">OpenTimestamps</a>). Cet horodatage échappe aussi à qui gère Beglium : qui réécrit l'historique après coup obtient des horodatages à une date plus tardive.</p>
 
     <h3 id="bewijs">Prouvez que votre numéro est le vôtre</h3>
     <p>Quand vous êtes devenu Begle, votre navigateur a créé une paire de clés. La moitié publique figure dans le registre. La moitié secrète reste uniquement sur votre appareil. Avec elle, vous signez une phrase. Chacun peut alors vérifier que cette signature correspond à votre numéro, sans que votre clé quitte votre appareil.</p>
@@ -62,6 +63,7 @@
 
     <h3>Ce que cela prouve, et ce que cela ne prouve pas</h3>
     <p>Une preuve dit : qui l'a créée possède la clé de ce chapeau. Elle ne dit pas que cette personne n'a qu'un seul chapeau. Qui pose trois chapeaux avec trois navigateurs a trois numéros. Et qui perd sa clé ne peut plus rien prouver. Gardez donc bien votre clé de chapeau.</p>
+    <p>Le registre ne prouve pas non plus que chaque chapeau appartient à une personne réelle. Il prouve en revanche qu'un numéro, une fois publié, ne peut plus être modifié en silence ni réattribué.</p>
 
     <h3>Le registre</h3>
     <div class="reg-table" id="reg-table"></div>
@@ -75,6 +77,6 @@
     <p><a href="../">Beglium</a> · <a href="../journal/">Journal</a> · <a href="/pers/#fr">Presse</a> · <a href="mailto:contact@beglium.be">contact@beglium.be</a></p>
   </div>
 </footer>
-<script src="../../assets/register.js?v=2b3a3a103c" defer></script>
+<script src="../../assets/register.js?v=78e9b3a2a1" defer></script>
 </body>
 </html>

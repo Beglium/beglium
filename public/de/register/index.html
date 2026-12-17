@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Das Hutregister · Beglium</title>
-<meta name="description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, die niemand unbemerkt ändern kann, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
+<meta name="description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, in der jede Änderung sichtbar wird, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
 <link rel="alternate" hreflang="nl" href="../../nl/register/">
 <link rel="alternate" hreflang="fr" href="../../fr/registre/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beglium">
 <meta property="og:url" content="https://beglium.be/de/register/">
 <meta property="og:title" content="Das Hutregister · Beglium">
-<meta property="og:description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, die niemand unbemerkt ändern kann, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
+<meta property="og:description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, in der jede Änderung sichtbar wird, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
 <meta property="og:image" content="https://beglium.be/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://beglium.be/de/register/">
@@ -45,8 +45,9 @@
       <li>Ein entfernter Hut bleibt als „entfernt“ stehen. So bekommt nie jemand eine Nummer, die schon jemand anderem gehörte.</li>
     </ul>
 
-    <h3>Warum niemand es unbemerkt ändern kann</h3>
+    <h3>Warum eine Änderung immer sichtbar wird</h3>
     <p>Jede Zeile enthält den Fingerabdruck (einen Hash) der Zeile davor. Wer eine alte Zeile ändert, ändert alle Fingerabdrücke danach. Diese Seite prüft die ganze Kette in Ihrem eigenen Browser und vergleicht die Website mit der Kopie auf GitHub.</p>
+    <p>Das gilt ab dem Moment, in dem eine Zeile auf GitHub steht, also nach der Veröffentlichung in der Nacht. Dort bekommt jede Version auch einen Zeitstempel in der Bitcoin-Blockchain (über <a href="https://opentimestamps.org" rel="noopener">OpenTimestamps</a>). Diesen Zeitstempel haben auch die Betreiber von Beglium nicht in der Hand: Wer die Geschichte nachträglich umschreibt, bekommt Zeitstempel mit einem späteren Datum.</p>
 
     <h3 id="bewijs">Beweisen Sie, dass Ihre Nummer Ihnen gehört</h3>
     <p>Als Sie Beglier wurden, hat Ihr Browser ein Schlüsselpaar erstellt. Die öffentliche Hälfte steht im Register. Die geheime Hälfte liegt nur auf Ihrem Gerät. Damit unterschreiben Sie einen Satz. Jeder kann dann prüfen, dass diese Unterschrift zu Ihrer Nummer gehört, ohne dass Ihr Schlüssel Ihr Gerät verlässt.</p>
@@ -62,6 +63,7 @@
 
     <h3>Was es beweist, und was nicht</h3>
     <p>Ein Nachweis sagt: Wer ihn erstellt hat, hat den Schlüssel dieses Huts. Er sagt nicht, dass diese Person nur einen Hut hat. Wer mit drei Browsern drei Hüte setzt, hat drei Nummern. Und wer seinen Schlüssel verliert, kann nichts mehr beweisen. Bewahren Sie Ihren Hutschlüssel also gut auf.</p>
+    <p>Das Register beweist auch nicht, dass jeder Hut einem echten Menschen gehört. Es beweist aber, dass eine Nummer, einmal veröffentlicht, nicht mehr still geändert oder neu vergeben werden kann.</p>
 
     <h3>Das Register</h3>
     <div class="reg-table" id="reg-table"></div>
@@ -75,6 +77,6 @@
     <p><a href="../">Beglium</a> · <a href="../logbuch/">Logbuch</a> · <a href="/pers/#de">Presse</a> · <a href="mailto:contact@beglium.be">contact@beglium.be</a></p>
   </div>
 </footer>
-<script src="../../assets/register.js?v=2b3a3a103c" defer></script>
+<script src="../../assets/register.js?v=78e9b3a2a1" defer></script>
 </body>
 </html>
