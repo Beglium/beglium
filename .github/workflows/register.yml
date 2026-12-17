@@ -1,4 +1,4 @@
-# Publishes the Hat register (https://beglium.be/api/register) in register/hats.csv every night.
+# Publishes the Hat register (https://beglium.be/api/register, read via beglium.pages.dev) in register/hats.csv every night.
 # The job refuses to publish if an existing line changed: the register may only grow.
 # Each new version is also timestamped with OpenTimestamps (anchored in Bitcoin), in register/stamps/.
 name: Publish the Hat register
@@ -17,11 +17,13 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Fetch the register
         run: |
-          curl -fsS --retry 3 "https://beglium.be/api/register" -o /tmp/hats.csv
+          # The same site and database as beglium.be. The beglium.be domain blocks requests from
+          # data centres (bot protection), so the job reads it through its pages.dev address.
+          curl -fsS --retry 3 "https://beglium.pages.dev/api/register" -o /tmp/hats.csv
           head -1 /tmp/hats.csv | grep -qx 'seq,day,nr,event,key,prev,hash'
 
       - name: Check that it only grew
