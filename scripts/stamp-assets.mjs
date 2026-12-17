@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const assets = ['assets/app.js', 'assets/style.css'];
+const assets = ['assets/app.js', 'assets/style.css', 'assets/register.js'];
 const hashes = Object.fromEntries(
   assets.map(a => [a, createHash('sha256').update(readFileSync(join(root, a))).digest('hex').slice(0, 10)])
 );

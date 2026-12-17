@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=664c10aeb8">
+<link rel="stylesheet" href="../assets/style.css?v=65b04a9c74">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -202,7 +202,7 @@
     <p class="eyebrow">Machen Sie mit · 1</p>
     <h2>Werden Sie Beglier.</h2>
     <p class="magritte">Bei Magritte trägt jeder denselben Bowler. Niemand ist der Chef. In Beglium auch nicht.</p>
-    <p>Als Beglier bekommen Sie eine Nummer, einen Hut am Himmel und eine Stimme darüber, was Beglium als Nächstes tut. Ein Hut, eine Stimme. Sie unterstützen den Aufruf für bessere Spielregeln; Sie müssen nicht mit jedem Vorschlag einverstanden sein, und ein Hut ist keine Unterschrift. Kein Name, keine E-Mail: nur Ihre Rolle und Ihre Region. Die ersten 100 Beglier tragen ein goldenes Band.</p>
+    <p>Als Beglier bekommen Sie eine Nummer, einen Hut am Himmel und eine Stimme darüber, was Beglium als Nächstes tut. Ein Hut, eine Stimme. Sie unterstützen den Aufruf für bessere Spielregeln; Sie müssen nicht mit jedem Vorschlag einverstanden sein, und ein Hut ist keine Unterschrift. Kein Name, keine E-Mail: nur Ihre Rolle und Ihre Region. Die ersten 100 Beglier tragen ein goldenes Band. Ihre Nummer bleibt für immer Ihre: Sie steht im öffentlichen <a href="register/">Hutregister</a>, und Sie können beweisen, dass sie Ihnen gehört.</p>
 
     <div class="skybox" id="sky">
       <canvas aria-label="Teilnehmende als Hüte am Himmel"></canvas>
@@ -232,7 +232,7 @@
         <div><label for="f-role">Ich bin</label><select id="f-role" name="role" required></select></div>
         <div><label for="f-region">Ich wohne in</label><select id="f-region" name="region" required></select></div>
       </div>
-      <label class="consent"><input type="checkbox" name="consent"> <span>Ich bin einverstanden, dass meine Rolle und meine Region öffentlich als Teilnahme an dieser Bürgerbewegung gezeigt werden und dass mein Hut mit abstimmen kann. Ich kann meinen Hut jederzeit entfernen.</span></label>
+      <label class="consent"><input type="checkbox" name="consent"> <span>Ich bin einverstanden, dass meine Rolle und meine Region öffentlich als Teilnahme an dieser Bürgerbewegung gezeigt werden und dass mein Hut mit abstimmen kann. Meine Nummer kommt ins öffentliche Hutregister, ohne Rolle und Region. Ich kann meinen Hut jederzeit entfernen; die Nummer bleibt dann als entfernt stehen.</span></label>
       <button class="btn" type="submit">Beglier werden</button>
       <p class="formmsg" aria-live="polite"></p>
       <div class="afterjoin" id="afterjoin" hidden>
@@ -244,6 +244,7 @@
             <p class="how">Das Bild wird auf Ihrem eigenen Gerät erstellt. Nichts davon geht an unseren Server.</p>
           </div>
         </div>
+        <p><strong>Ihre Nummer steht im <a href="register/">Hutregister</a>.</strong> Dort können Sie beweisen, dass sie Ihnen gehört, und Ihren Hutschlüssel speichern.</p>
         <p><strong>Nächster Schritt:</strong> unterschreiben Sie auch die <a href="https://www.g1000.org/de/strijdmee" rel="noopener">Petition von G1000</a> für einen ständigen Bürgerrat (auf Niederländisch oder Französisch). Das ist eine echte Unterschrift.</p>
       </div>
     </form>
@@ -395,6 +396,7 @@ Mit freundlichen Grüßen
     <p class="big">Ceci n'est pas belgium.be.</p>
     <p><a href="/pers/#de">Presse: Pressemitteilung und Bilder</a></p>
     <p><a href="logbuch/">Logbuch: was wir geändert haben und warum</a></p>
+    <p><a href="register/">Hutregister: jede Nummer, öffentlich</a></p>
     <p>Dies ist eine unabhängige Bürgerinitiative. Es ist keine Website der belgischen Behörden, einer Partei, einer Gewerkschaft oder eines Arbeitgeberverbands. Die Schlagzeilen oben sind Satire. Offizielle Informationen der Behörden finden Sie auf <a href="https://www.belgium.be">belgium.be</a>.</p>
     <details class="privacy"><summary><strong>Datenschutzerklärung</strong></summary>
     <ul>
@@ -404,8 +406,9 @@ Mit freundlichen Grüßen
       <li><strong>Warum:</strong> um zu zeigen, wie viele Menschen mitmachen. Da dies etwas über Ihre politische Meinung aussagt, bitten wir um Ihre ausdrückliche Einwilligung (Artikel 9 Abs. 2 Buchst. a DSGVO). Ohne Häkchen speichern wir nichts.</li>
       <li><strong>Wer es sieht:</strong> Rolle und Region sind am Himmel öffentlich. Unser Hosting-Anbieter verarbeitet die Daten in unserem Auftrag; die Datenbank liegt in der EU.</li>
       <li><strong>Abstimmungen:</strong> Wenn Sie mit Ihrem Hut abstimmen, speichern wir Ihre Wahl bei Ihrem Hut. Wir zeigen nur Summen. Holen Sie Ihren Hut vom Himmel, verschwindet Ihre Stimme mit ihm.</li>
+      <li><strong>Hutregister:</strong> Ihre Nummer, der Tag, an dem Sie Ihren Hut gesetzt haben, und ein öffentlicher Schlüssel stehen öffentlich im <a href="register/">Register</a>, auch auf GitHub. Keine Rolle, keine Region, kein Name. Entfernen Sie Ihren Hut, bleibt die Nummer als „entfernt“ stehen: So wird eine Nummer nie zweimal vergeben. Der geheime Schlüssel bleibt auf Ihrem Gerät.</li>
       <li><strong>Wie lange:</strong> bis Sie Ihren Hut entfernen oder bis die Initiative endet.</li>
-      <li><strong>Missbrauch:</strong> gegen Missbrauch speichern wir einen Tag lang einen nicht umkehrbaren Code Ihrer Internetadresse; am Tag danach wird er gelöscht. Ihr Browser speichert nur Ihre Sprachwahl und einen Schlüssel, mit dem Sie Ihren eigenen Hut entfernen können.</li>
+      <li><strong>Missbrauch:</strong> gegen Missbrauch speichern wir einen Tag lang einen nicht umkehrbaren Code Ihrer Internetadresse; am Tag danach wird er gelöscht. Ihr Browser speichert nur Ihre Sprachwahl, einen Schlüssel, mit dem Sie Ihren eigenen Hut entfernen können, und den geheimen Schlüssel Ihres Huts.</li>
       <li><strong>Ihre Rechte:</strong> Auskunft, Berichtigung, Löschung und Widerruf der Einwilligung: mit der Schaltfläche auf dieser Seite oder über <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Beschwerden können Sie bei der <a href="https://www.datenschutzbehorde.be" rel="noopener">Datenschutzbehörde</a> einreichen.</li>
     </ul>
     </details>
@@ -413,6 +416,6 @@ Mit freundlichen Grüßen
   </div>
 </footer>
 
-<script src="../assets/app.js?v=682735efe5"></script>
+<script src="../assets/app.js?v=713eced02b"></script>
 </body>
 </html>

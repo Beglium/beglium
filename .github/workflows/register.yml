@@ -1,0 +1,57 @@
+# Publishes the Hat register (https://beglium.be/api/register) in register/hats.csv every night.
+# The job refuses to publish if an existing line changed: the register may only grow.
+# Each new version is also timestamped with OpenTimestamps (anchored in Bitcoin), in register/stamps/.
+name: Publish the Hat register
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: register
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the register
+        run: |
+          curl -fsS --retry 3 "https://beglium.be/api/register" -o /tmp/hats.csv
+          head -1 /tmp/hats.csv | grep -qx 'seq,day,nr,event,key,prev,hash'
+
+      - name: Check that it only grew
+        run: |
+          mkdir -p register/stamps
+          if [ -f register/hats.csv ]; then
+            n=$(wc -l < register/hats.csv)
+            if ! head -n "$n" /tmp/hats.csv | cmp -s - register/hats.csv; then
+              echo "::error::An existing line of the register changed. Not publishing."
+              exit 1
+            fi
+          fi
+          cp /tmp/hats.csv register/hats.csv
+
+      - name: Timestamp with OpenTimestamps
+        continue-on-error: true
+        run: |
+          pip install --quiet opentimestamps-client
+          if ls register/stamps/*.ots >/dev/null 2>&1; then ots upgrade register/stamps/*.ots || true; rm -f register/stamps/*.bak; fi
+          if ! git ls-files --error-unmatch register/hats.csv >/dev/null 2>&1 || ! git diff --quiet -- register/hats.csv; then
+            day=$(date -u +%F)
+            cp register/hats.csv "/tmp/hats-$day.csv"
+            ots stamp "/tmp/hats-$day.csv" && mv "/tmp/hats-$day.csv.ots" "register/stamps/$day.ots"
+          fi
+
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add register
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Hat register: $(date -u +%F)"
+          git push

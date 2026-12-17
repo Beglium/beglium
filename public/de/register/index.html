@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Hutregister · Beglium</title>
+<meta name="description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, die niemand unbemerkt ändern kann, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
+<link rel="alternate" hreflang="nl" href="../../nl/register/">
+<link rel="alternate" hreflang="fr" href="../../fr/registre/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beglium">
+<meta property="og:url" content="https://beglium.be/de/register/">
+<meta property="og:title" content="Das Hutregister · Beglium">
+<meta property="og:description" content="Jede Beglier-Nummer, öffentlich und für immer. Mit einer Kette, die niemand unbemerkt ändern kann, und einem Nachweis, dass Ihre Nummer Ihnen gehört.">
+<meta property="og:image" content="https://beglium.be/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://beglium.be/de/register/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=65b04a9c74">
+</head>
+<body>
+
+<div class="notpipe" role="note">
+  <span><em>Ceci n'est pas belgium.be.</em> Dies ist eine Bürgerinitiative und keine Behördenseite. Offizielle Informationen finden Sie auf <a href="https://www.belgium.be">belgium.be</a>.</span>
+  <nav class="langswitch" aria-label="Sprache"><a href="../../nl/register/" hreflang="nl">NL</a><a href="../../fr/registre/" hreflang="fr">FR</a><span>DE</span></nav>
+</div>
+<div class="tricolor"></div>
+
+<main class="wrap">
+  <p class="back"><a href="../">← Zurück zu Beglium</a></p>
+  <section id="register">
+    <p class="eyebrow">Hutregister</p>
+    <h2>Jede Nummer, öffentlich und für immer.</h2>
+    <p>Jeder Beglier bekommt eine Nummer. Hier steht jede vergebene Nummer: an welchem Tag der Hut gesetzt wurde und ob er noch da ist. Jede Nacht erscheint eine Kopie auf <a id="reg-github" href="https://github.com/Beglium/beglium/commits/main/register/hats.csv" rel="noopener">GitHub</a>. Dort bleibt jede Version erhalten.</p>
+    <div class="reg-status" id="reg-status" aria-live="polite"></div>
+
+    <h3>Was darin steht, und was nicht</h3>
+    <ul>
+      <li>Pro Nummer: der Tag, an dem der Hut gesetzt wurde, ob er entfernt wurde, und ein öffentlicher Schlüssel.</li>
+      <li>Keine Rolle, keine Region, kein Name, keine Uhrzeit und keine IP-Adresse.</li>
+      <li>Ein entfernter Hut bleibt als „entfernt“ stehen. So bekommt nie jemand eine Nummer, die schon jemand anderem gehörte.</li>
+    </ul>
+
+    <h3>Warum niemand es unbemerkt ändern kann</h3>
+    <p>Jede Zeile enthält den Fingerabdruck (einen Hash) der Zeile davor. Wer eine alte Zeile ändert, ändert alle Fingerabdrücke danach. Diese Seite prüft die ganze Kette in Ihrem eigenen Browser und vergleicht die Website mit der Kopie auf GitHub.</p>
+
+    <h3 id="bewijs">Beweisen Sie, dass Ihre Nummer Ihnen gehört</h3>
+    <p>Als Sie Beglier wurden, hat Ihr Browser ein Schlüsselpaar erstellt. Die öffentliche Hälfte steht im Register. Die geheime Hälfte liegt nur auf Ihrem Gerät. Damit unterschreiben Sie einen Satz. Jeder kann dann prüfen, dass diese Unterschrift zu Ihrer Nummer gehört, ohne dass Ihr Schlüssel Ihr Gerät verlässt.</p>
+    <div class="reg-box" id="reg-mine"></div>
+
+    <h3>Einen Nachweis prüfen</h3>
+    <form class="reg-box" id="reg-check">
+      <label for="reg-proof" class="reg-label">Fügen Sie hier einen Hutnachweis ein</label>
+      <textarea class="letter" id="reg-proof" rows="6"></textarea>
+      <p><button class="btn small" type="submit">Prüfen</button></p>
+      <p class="reg-result" id="reg-check-out" aria-live="polite"></p>
+    </form>
+
+    <h3>Was es beweist, und was nicht</h3>
+    <p>Ein Nachweis sagt: Wer ihn erstellt hat, hat den Schlüssel dieses Huts. Er sagt nicht, dass diese Person nur einen Hut hat. Wer mit drei Browsern drei Hüte setzt, hat drei Nummern. Und wer seinen Schlüssel verliert, kann nichts mehr beweisen. Bewahren Sie Ihren Hutschlüssel also gut auf.</p>
+
+    <h3>Das Register</h3>
+    <div class="reg-table" id="reg-table"></div>
+    <p class="how">Das Register als Datei: <a href="/api/register">von der Website</a> und <a href="https://github.com/Beglium/beglium/commits/main/register/hats.csv" rel="noopener">auf GitHub, mit jeder früheren Version</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Ceci n'est pas belgium.be.</p>
+    <p><a href="../">Beglium</a> · <a href="../logbuch/">Logbuch</a> · <a href="/pers/#de">Presse</a> · <a href="mailto:contact@beglium.be">contact@beglium.be</a></p>
+  </div>
+</footer>
+<script src="../../assets/register.js?v=5161617ee7" defer></script>
+</body>
+</html>

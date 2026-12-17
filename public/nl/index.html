@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=664c10aeb8">
+<link rel="stylesheet" href="../assets/style.css?v=65b04a9c74">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -202,7 +202,7 @@
     <p class="eyebrow">Doe mee · 1</p>
     <h2>Word Begl.</h2>
     <p class="magritte">Bij Magritte draagt iedereen dezelfde bolhoed. Niemand is de baas. In Beglium ook niet.</p>
-    <p>Als Begl krijg je een nummer, een hoed in de lucht en een stem over wat Beglium hierna doet. Eén hoed, één stem. Je steunt de oproep voor betere spelregels; je hoeft het niet met elk voorstel eens te zijn, en een hoed is geen handtekening. Geen naam, geen e-mail: alleen je rol en je regio. De eerste 100 Beglen dragen een gouden lint.</p>
+    <p>Als Begl krijg je een nummer, een hoed in de lucht en een stem over wat Beglium hierna doet. Eén hoed, één stem. Je steunt de oproep voor betere spelregels; je hoeft het niet met elk voorstel eens te zijn, en een hoed is geen handtekening. Geen naam, geen e-mail: alleen je rol en je regio. De eerste 100 Beglen dragen een gouden lint. Je nummer blijft voor altijd van jou: het staat in het openbare <a href="register/">Hoedenregister</a>, en je kunt bewijzen dat het van jou is.</p>
 
     <div class="skybox" id="sky">
       <canvas aria-label="Deelnemers als hoeden in de lucht"></canvas>
@@ -232,7 +232,7 @@
         <div><label for="f-role">Ik ben</label><select id="f-role" name="role" required></select></div>
         <div><label for="f-region">Ik woon in</label><select id="f-region" name="region" required></select></div>
       </div>
-      <label class="consent"><input type="checkbox" name="consent"> <span>Ik ga ermee akkoord dat mijn rol en mijn regio openbaar getoond worden als deelname aan deze burgerbeweging, en dat mijn hoed mee kan stemmen. Ik kan mijn hoed altijd weghalen.</span></label>
+      <label class="consent"><input type="checkbox" name="consent"> <span>Ik ga ermee akkoord dat mijn rol en mijn regio openbaar getoond worden als deelname aan deze burgerbeweging, en dat mijn hoed mee kan stemmen. Mijn nummer komt in het openbare hoedenregister, zonder rol of regio. Ik kan mijn hoed altijd weghalen; het nummer blijft dan staan als verwijderd.</span></label>
       <button class="btn" type="submit">Word Begl</button>
       <p class="formmsg" aria-live="polite"></p>
       <div class="afterjoin" id="afterjoin" hidden>
@@ -244,6 +244,7 @@
             <p class="how">Het beeld wordt op je eigen toestel gemaakt. Er gaat niets van naar onze server.</p>
           </div>
         </div>
+        <p><strong>Jouw nummer staat in het <a href="register/">Hoedenregister</a>.</strong> Daar kun je bewijzen dat het van jou is, en je hoedsleutel bewaren.</p>
         <p><strong>Volgende stap:</strong> teken ook de <a href="https://petities.dekamer.be/nl/petitie/562025-202677-voorstel-tot-oprichting-van-een-permanente-burgerraad" rel="noopener">petitie van G1000</a> voor een permanente Burgerraad. Dat is wel een echte handtekening.</p>
       </div>
     </form>
@@ -395,6 +396,7 @@ Met vriendelijke groet,
     <p class="big">Ceci n'est pas belgium.be.</p>
     <p><a href="/pers/#nl">Pers: persbericht en beelden</a></p>
     <p><a href="logboek/">Logboek: wat we veranderden en waarom</a></p>
+    <p><a href="register/">Hoedenregister: elk nummer, openbaar</a></p>
     <p>Dit is een onafhankelijk burgerinitiatief. Het is geen website van de Belgische overheid, van een partij, van een vakbond of van een werkgeversorganisatie. De nieuwstitels bovenaan zijn satire. Officiële informatie van de overheid vind je op <a href="https://www.belgium.be">belgium.be</a>.</p>
     <details class="privacy"><summary><strong>Privacyverklaring</strong></summary>
     <ul>
@@ -404,8 +406,9 @@ Met vriendelijke groet,
       <li><strong>Waarom:</strong> om te tonen hoeveel mensen meedoen. Omdat dit iets zegt over je politieke mening, vragen we je uitdrukkelijke toestemming (artikel 9.2.a AVG). Zonder vinkje bewaren we niets.</li>
       <li><strong>Wie het ziet:</strong> rol en regio zijn openbaar in de lucht. Onze hostingprovider verwerkt de gegevens in onze opdracht; de database staat in de EU.</li>
       <li><strong>Stemmen:</strong> stem je met je hoed, dan bewaren we je keuze bij je hoed. We tonen alleen totalen. Haal je je hoed weg, dan verdwijnt je stem mee.</li>
+      <li><strong>Hoedenregister:</strong> je nummer, de dag waarop je je hoed plaatste en een publieke sleutel staan openbaar in het <a href="register/">register</a>, ook op GitHub. Geen rol, regio of naam. Haal je je hoed weg, dan blijft het nummer staan als “verwijderd”: zo wordt een nummer nooit twee keer uitgedeeld. De geheime sleutel blijft op je toestel.</li>
       <li><strong>Hoe lang:</strong> tot je je hoed weghaalt, of tot het initiatief stopt.</li>
-      <li><strong>Misbruik:</strong> tegen misbruik bewaren we één dag een onomkeerbare code van je internetadres; de dag erna wordt die gewist. Je browser bewaart alleen je taalkeuze en een sleutel waarmee je je eigen hoed kunt weghalen.</li>
+      <li><strong>Misbruik:</strong> tegen misbruik bewaren we één dag een onomkeerbare code van je internetadres; de dag erna wordt die gewist. Je browser bewaart alleen je taalkeuze, een sleutel waarmee je je eigen hoed kunt weghalen en de geheime sleutel van je hoed.</li>
       <li><strong>Je rechten:</strong> inzage, verbetering, verwijdering en intrekking van je toestemming: met de knop op deze pagina of via <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Een klacht kun je indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.</li>
     </ul>
     </details>
@@ -413,6 +416,6 @@ Met vriendelijke groet,
   </div>
 </footer>
 
-<script src="../assets/app.js?v=682735efe5"></script>
+<script src="../assets/app.js?v=713eced02b"></script>
 </body>
 </html>

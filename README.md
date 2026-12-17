@@ -31,6 +31,8 @@ Nobody's. Everybody's. Everything here is in the public domain (CC0).
 ## What data is stored
 
 - **Hat:** role, region, timestamp. No name, no email, no IP address.
+- **Hat register:** per Begl number the day, whether it was removed, and a public key. Public,
+  append-only and published nightly as a hash chain in [`register/`](register/). The secret key stays in the browser.
 - **Criticism:** the chosen proposal and the text, timestamp. No name, no IP address. Not published.
 - **Poll:** yes or no, optionally the region, timestamp. Individual answers are never published.
 - Whoever places a hat or an answer gets a token in their own browser and can remove it again.

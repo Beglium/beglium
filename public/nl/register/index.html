@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Hoedenregister · Beglium</title>
+<meta name="description" content="Elk Begl-nummer, openbaar en voor altijd. Met een ketting die niemand ongemerkt kan veranderen, en een bewijs dat jouw nummer van jou is.">
+<link rel="alternate" hreflang="fr" href="../../fr/registre/">
+<link rel="alternate" hreflang="de" href="../../de/register/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beglium">
+<meta property="og:url" content="https://beglium.be/nl/register/">
+<meta property="og:title" content="Het Hoedenregister · Beglium">
+<meta property="og:description" content="Elk Begl-nummer, openbaar en voor altijd. Met een ketting die niemand ongemerkt kan veranderen, en een bewijs dat jouw nummer van jou is.">
+<meta property="og:image" content="https://beglium.be/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://beglium.be/nl/register/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=65b04a9c74">
+</head>
+<body>
+
+<div class="notpipe" role="note">
+  <span><em>Ceci n'est pas belgium.be.</em> Dit is een burgerinitiatief en geen overheidssite. Officiële informatie vind je op <a href="https://www.belgium.be">belgium.be</a>.</span>
+  <nav class="langswitch" aria-label="Taal"><span>NL</span><a href="../../fr/registre/" hreflang="fr">FR</a><a href="../../de/register/" hreflang="de">DE</a></nav>
+</div>
+<div class="tricolor"></div>
+
+<main class="wrap">
+  <p class="back"><a href="../">← Terug naar Beglium</a></p>
+  <section id="register">
+    <p class="eyebrow">Hoedenregister</p>
+    <h2>Elk nummer, openbaar en voor altijd.</h2>
+    <p>Elke Begl krijgt een nummer. Hier staat elk nummer dat werd uitgedeeld: op welke dag de hoed geplaatst werd, en of hij er nog staat. Elke nacht komt er een kopie op <a id="reg-github" href="https://github.com/Beglium/beglium/commits/main/register/hats.csv" rel="noopener">GitHub</a>. Daar blijft elke versie bewaard.</p>
+    <div class="reg-status" id="reg-status" aria-live="polite"></div>
+
+    <h3>Wat erin staat, en wat niet</h3>
+    <ul>
+      <li>Per nummer: de dag waarop de hoed geplaatst werd, of hij verwijderd werd, en een publieke sleutel.</li>
+      <li>Geen rol, geen regio, geen naam, geen uur en geen IP-adres.</li>
+      <li>Een verwijderde hoed blijft staan als “verwijderd”. Zo krijgt niemand ooit een nummer dat al van iemand anders was.</li>
+    </ul>
+
+    <h3>Waarom niemand het ongemerkt kan veranderen</h3>
+    <p>Elke regel bevat de vingerafdruk (een hash) van de regel ervoor. Wie een oude regel aanpast, verandert alle vingerafdrukken daarna. Deze pagina controleert de hele ketting in je eigen browser, en vergelijkt de site met de kopie op GitHub.</p>
+
+    <h3 id="bewijs">Bewijs dat jouw nummer van jou is</h3>
+    <p>Toen je Begl werd, maakte je browser een sleutelpaar. De publieke helft staat in het register. De geheime helft staat alleen op jouw toestel. Daarmee onderteken je een zin. Iedereen kan dan nagaan dat die handtekening bij jouw nummer hoort, zonder dat je sleutel je toestel verlaat.</p>
+    <div class="reg-box" id="reg-mine"></div>
+
+    <h3>Controleer een bewijs</h3>
+    <form class="reg-box" id="reg-check">
+      <label for="reg-proof" class="reg-label">Plak hier een hoedbewijs</label>
+      <textarea class="letter" id="reg-proof" rows="6"></textarea>
+      <p><button class="btn small" type="submit">Controleer</button></p>
+      <p class="reg-result" id="reg-check-out" aria-live="polite"></p>
+    </form>
+
+    <h3>Wat het bewijst, en wat niet</h3>
+    <p>Een bewijs zegt: wie dit maakte, heeft de sleutel van deze hoed. Het zegt niet dat die persoon maar één hoed heeft. Wie met drie browsers drie hoeden plaatst, heeft drie nummers. En wie zijn sleutel verliest, kan het niet meer bewijzen. Bewaar je hoedsleutel dus goed.</p>
+
+    <h3>Het register</h3>
+    <div class="reg-table" id="reg-table"></div>
+    <p class="how">Het register als bestand: <a href="/api/register">van de site</a> en <a href="https://github.com/Beglium/beglium/commits/main/register/hats.csv" rel="noopener">op GitHub, met elke vorige versie</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Ceci n'est pas belgium.be.</p>
+    <p><a href="../">Beglium</a> · <a href="../logboek/">Logboek</a> · <a href="/pers/#nl">Pers</a> · <a href="mailto:contact@beglium.be">contact@beglium.be</a></p>
+  </div>
+</footer>
+<script src="../../assets/register.js?v=5161617ee7" defer></script>
+</body>
+</html>

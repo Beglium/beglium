@@ -260,6 +260,37 @@
   const ME_KEY = 'beglium.me';
   const TOKEN_KEY = 'beglium.token';
   const MINE_KEY = 'beglium.mine';
+  const KEY_KEY = 'beglium.key';         // this hat's signing key for the Hat register: { id, nr, pub, priv }
+  const REG_API = API ? '/api/register' : '';
+
+  /* ---------- the hat's key for the Hat register ----------
+   * The browser makes an ECDSA P-256 key pair. Only the public half goes to the server
+   * (and into the public register); the secret half stays on this device. With it you can
+   * later prove that a number is yours (see the register page). */
+  const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  async function makeKey() {
+    if (!(window.crypto && crypto.subtle)) return null;
+    try {
+      const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+      return { pub: b64url(await crypto.subtle.exportKey('raw', k.publicKey)), priv: await crypto.subtle.exportKey('jwk', k.privateKey) };
+    } catch (e) { return null; }
+  }
+  function storedKey() { try { return JSON.parse(localStorage.getItem(KEY_KEY) || 'null'); } catch (e) { return null; } }
+  // A hat placed before the register existed gets a key on its next visit (once).
+  async function linkKey(me) {
+    if (!REG_API || !me) return;
+    const have = storedKey();
+    if (have && have.id === me.id) return;
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return;
+    const k = await makeKey();
+    if (!k) return;
+    try {
+      const r = await fetch(REG_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: me.id, token, key: k.pub }) });
+      if (r.status === 201) localStorage.setItem(KEY_KEY, JSON.stringify({ id: me.id, nr: me.nr, pub: k.pub, priv: k.priv }));
+      else if (r.status === 409) localStorage.setItem(KEY_KEY, JSON.stringify({ id: me.id, nr: me.nr, elsewhere: true }));
+    } catch (e) { /* try again next visit */ }
+  }
 
   async function failure(r) {
     let code = 'error';
@@ -668,10 +699,14 @@
   }
 
   // In the hero: how many golden bands are still to be had (numbers are never reused).
+  // Golden bands left: 100 minus the highest number ever given out. A removed number
+  // is never given out again, so its band does not come back. `issued` comes from /api/vote.
+  let issued = 0;
+  window.begliumIssued = n => { issued = Math.max(issued, n || 0); updateGold(); };
   function updateGold() {
     const el = document.getElementById('gold-left');
     if (!el || DEMO) return;
-    const left = FOUNDING - people.reduce((m, p) => Math.max(m, p.nr || 0), 0);
+    const left = FOUNDING - Math.max(issued, people.reduce((m, p) => Math.max(m, p.nr || 0), 0));
     el.hidden = left <= 0;
     if (left > 0) el.textContent = T.goldLeft(left);
   }
@@ -726,7 +761,7 @@
         await Store.remove(meId, localStorage.getItem(TOKEN_KEY) || '');
         const gone = people.find(p => p.id === meId);
         people = people.filter(p => p.id !== meId);
-        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
+        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY); localStorage.removeItem(KEY_KEY);
         Object.keys(localStorage).filter(k => k.startsWith('beglium.hatvote.')).forEach(k => localStorage.removeItem(k)); // the hat's votes went with it
         refresh(); form.syncRemove();
         msg.textContent = T.removed;
@@ -742,8 +777,10 @@
       if (!form.querySelector('[name=consent]').checked) { msg.textContent = T.needConsent; return; }
       try {
         const pledges = [...form.querySelectorAll('[name=pledge]:checked')].map(i => i.value);
-        const saved = await Store.add({ role, region, pledges, turnstile: turnstileToken(form) });
+        const key = await makeKey();
+        const saved = await Store.add(Object.assign({ role, region, pledges, turnstile: turnstileToken(form) }, key ? { key: key.pub } : {}));
         const nr = saved.nr || (people.reduce((m, p) => Math.max(m, p.nr || 0), 0) + 1);
+        if (key) localStorage.setItem(KEY_KEY, JSON.stringify({ id: saved.id, nr, pub: key.pub, priv: key.priv }));
         const rec = { id: saved.id, nr, role: saved.role, region: saved.region, pledges: Array.isArray(saved.pledges) ? saved.pledges.join(',') : (saved.pledges || pledges.join(',')) };
         meId = saved.id; localStorage.setItem(ME_KEY, meId);
         if (saved.deleteToken) localStorage.setItem(TOKEN_KEY, saved.deleteToken);
@@ -970,6 +1007,7 @@
             { id: 'c', nl: 'Voorbeeldoptie C', fr: 'Option d\'exemple C', de: 'Beispieloption C' }] } };
       } else if (VOTE_API) {
         try { const r = await fetch(VOTE_API); if (r.ok) st = await r.json(); } catch (e) { /* offline */ }
+        if (st && st.milestone && window.begliumIssued) window.begliumIssued(st.milestone.issued);
       }
       if (!st) { wrap.hidden = true; return; }
       render();
@@ -998,10 +1036,11 @@
       if (mineRec && mineRec.id === meId && Date.now() - mineRec.t < 5 * 60 * 1000) {
         people.push({ id: mineRec.id, nr: mineRec.nr, role: mineRec.role, region: mineRec.region, pledges: mineRec.pledges || '' });
       } else {
-        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY);
+        meId = null; localStorage.removeItem(ME_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(MINE_KEY); localStorage.removeItem(KEY_KEY);
       }
     }
     refresh();
+    if (!DEMO && loaded && meId) linkKey(people.find(p => p.id === meId));
     if (form && form.syncRemove) form.syncRemove();
     if (!reduce) requestAnimationFrame(frame);
   })();

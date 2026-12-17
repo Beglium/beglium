@@ -445,3 +445,24 @@ ul.others li { margin-bottom: 10px; }
 /* ---- hero: the second slogan on its own line ---- */
 .ask-slogan { display: block; margin-top: 6px; font: 700 clamp(24px, 3vw, 30px)/1.15 var(--hand); color: var(--red); }
 main.single .back { margin-bottom: 20px; }
+
+/* ---------- Hat register ---------- */
+.reg-status { margin: 18px 0 8px; padding: 14px 18px; border: 2px solid var(--black); background: var(--cream); font: 15px/1.5 var(--sans); }
+.reg-status p { margin: 0; }
+.reg-status p + p { margin-top: 6px; }
+.reg-status:empty { display: none; }
+.reg-box { margin: 14px 0 8px; padding: 18px; border: 2px solid var(--black); background: #fff; box-shadow: 4px 4px 0 var(--black); }
+.reg-box > p:first-child { margin-top: 0; }
+.reg-box [hidden] { display: none !important; }
+.reg-label { display: block; font: 600 15px/1.4 var(--sans); margin-bottom: 6px; }
+#reg-text { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--body); padding: 10px 12px; border: 2px solid var(--black); background: var(--cream); }
+.reg-load label { cursor: pointer; display: inline-block; }
+.reg-result { font: 600 15px/1.5 var(--sans); margin: 0; }
+.reg-result.ok { color: #1d6b2f; }
+.reg-result.bad { color: var(--red, #d7262b); }
+.reg-table { overflow-x: auto; }
+table.register { width: 100%; border-collapse: collapse; font: 15px/1.4 var(--sans); }
+table.register th, table.register td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #ddd6c8; white-space: nowrap; }
+table.register th { border-bottom: 2px solid var(--black); }
+table.register td.fp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+table.register tr.gone td { color: var(--muted); }

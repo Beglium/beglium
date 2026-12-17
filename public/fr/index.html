@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=664c10aeb8">
+<link rel="stylesheet" href="../assets/style.css?v=65b04a9c74">
 </head>
 <body data-api="/api/participants" data-turnstile-sitekey="0x4AAAAAAGsQn2S04vNm-of7">
 
@@ -202,7 +202,7 @@
     <p class="eyebrow">Participez · 1</p>
     <h2>Devenez Begle.</h2>
     <p class="magritte">Chez Magritte, tout le monde porte le même chapeau melon. Personne n'est le chef. À Beglium non plus.</p>
-    <p>En tant que Begle, vous recevez un numéro, un chapeau dans le ciel et une voix sur ce que Beglium fera ensuite. Un chapeau, une voix. Vous soutenez l'appel à de meilleures règles du jeu ; vous ne devez pas être d'accord avec chaque proposition, et un chapeau n'est pas une signature. Pas de nom, pas d'e-mail : seulement votre rôle et votre région. Les 100 premiers Begles portent un ruban doré.</p>
+    <p>En tant que Begle, vous recevez un numéro, un chapeau dans le ciel et une voix sur ce que Beglium fera ensuite. Un chapeau, une voix. Vous soutenez l'appel à de meilleures règles du jeu ; vous ne devez pas être d'accord avec chaque proposition, et un chapeau n'est pas une signature. Pas de nom, pas d'e-mail : seulement votre rôle et votre région. Les 100 premiers Begles portent un ruban doré. Votre numéro reste à vous pour toujours : il figure dans le <a href="registre/">registre public des chapeaux</a>, et vous pouvez prouver qu'il est à vous.</p>
 
     <div class="skybox" id="sky">
       <canvas aria-label="Les participants comme des chapeaux dans le ciel"></canvas>
@@ -232,7 +232,7 @@
         <div><label for="f-role">Je suis</label><select id="f-role" name="role" required></select></div>
         <div><label for="f-region">J'habite</label><select id="f-region" name="region" required></select></div>
       </div>
-      <label class="consent"><input type="checkbox" name="consent"> <span>J'accepte que mon rôle et ma région soient affichés publiquement comme participation à ce mouvement citoyen, et que mon chapeau puisse voter. Je peux toujours retirer mon chapeau.</span></label>
+      <label class="consent"><input type="checkbox" name="consent"> <span>J'accepte que mon rôle et ma région soient affichés publiquement comme participation à ce mouvement citoyen, et que mon chapeau puisse voter. Mon numéro figure dans le registre public des chapeaux, sans rôle ni région. Je peux toujours retirer mon chapeau ; le numéro reste alors inscrit comme retiré.</span></label>
       <button class="btn" type="submit">Devenir Begle</button>
       <p class="formmsg" aria-live="polite"></p>
       <div class="afterjoin" id="afterjoin" hidden>
@@ -244,6 +244,7 @@
             <p class="how">L'image est créée sur votre propre appareil. Rien n'est envoyé à notre serveur.</p>
           </div>
         </div>
+        <p><strong>Votre numéro figure dans le <a href="registre/">registre des chapeaux</a>.</strong> Vous pouvez y prouver qu'il est à vous, et garder votre clé de chapeau.</p>
         <p><strong>Étape suivante :</strong> signez aussi la <a href="https://petitions.lachambre.be/fr/petitions/562025-202677-proposition-visant-creer-un-conseil-citoyen-permanent" rel="noopener">pétition du G1000</a> pour un Conseil citoyen permanent. Celle-là est une vraie signature.</p>
       </div>
     </form>
@@ -395,6 +396,7 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
     <p class="big">Ceci n'est pas belgium.be.</p>
     <p><a href="/pers/#fr">Presse : communiqué et images</a></p>
     <p><a href="journal/">Journal : ce que nous avons changé et pourquoi</a></p>
+    <p><a href="registre/">Registre des chapeaux : chaque numéro, public</a></p>
     <p>Ceci est une initiative citoyenne indépendante. Ce n'est pas un site des autorités belges, d'un parti, d'un syndicat ni d'une organisation patronale. Les titres d'actualité en haut de page sont satiriques. Les informations officielles des autorités se trouvent sur <a href="https://www.belgium.be">belgium.be</a>.</p>
     <details class="privacy"><summary><strong>Déclaration de confidentialité</strong></summary>
     <ul>
@@ -404,8 +406,9 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
       <li><strong>Pourquoi :</strong> pour montrer combien de personnes participent. Comme cela révèle une opinion politique, nous demandons votre consentement explicite (article 9.2.a du RGPD). Sans case cochée, nous ne conservons rien.</li>
       <li><strong>Qui le voit :</strong> rôle et région sont publics dans le ciel. Notre hébergeur traite les données pour notre compte ; la base de données se trouve dans l'UE.</li>
       <li><strong>Votes :</strong> si vous votez avec votre chapeau, nous gardons votre choix avec votre chapeau. Nous ne montrons que des totaux. Si vous retirez votre chapeau, votre vote disparaît avec lui.</li>
+      <li><strong>Registre des chapeaux :</strong> votre numéro, le jour où vous avez posé votre chapeau et une clé publique figurent publiquement dans le <a href="registre/">registre</a>, aussi sur GitHub. Pas de rôle, de région ni de nom. Si vous retirez votre chapeau, le numéro reste inscrit comme « retiré » : ainsi, un numéro n'est jamais attribué deux fois. La clé secrète reste sur votre appareil.</li>
       <li><strong>Combien de temps :</strong> jusqu'à ce que vous retiriez votre chapeau, ou jusqu'à la fin de l'initiative.</li>
-      <li><strong>Abus :</strong> contre les abus, nous conservons un jour un code irréversible de votre adresse internet ; il est effacé le lendemain. Votre navigateur ne conserve que votre choix de langue et une clé qui vous permet de retirer votre propre chapeau.</li>
+      <li><strong>Abus :</strong> contre les abus, nous conservons un jour un code irréversible de votre adresse internet ; il est effacé le lendemain. Votre navigateur ne conserve que votre choix de langue, une clé qui vous permet de retirer votre propre chapeau et la clé secrète de votre chapeau.</li>
       <li><strong>Vos droits :</strong> accès, rectification, effacement et retrait du consentement : avec le bouton sur cette page ou via <a href="mailto:contact@beglium.be">contact@beglium.be</a>. Vous pouvez introduire une plainte auprès de l'<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.</li>
     </ul>
     </details>
@@ -413,6 +416,6 @@ Veuillez agréer, Madame, Monsieur le député, l'expression de mes salutations 
   </div>
 </footer>
 
-<script src="../assets/app.js?v=682735efe5"></script>
+<script src="../assets/app.js?v=713eced02b"></script>
 </body>
 </html>
