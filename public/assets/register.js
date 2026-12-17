@@ -15,7 +15,7 @@
       loading: 'Het register wordt gecontroleerd…',
       chainOk: n => `De ketting klopt: ${n} ${n === 1 ? 'regel' : 'regels'}, elke vingerafdruk past bij de regel ervoor.`,
       chainBad: seq => `Let op: de ketting klopt niet vanaf regel ${seq}.`,
-      ghSame: (n, day) => `De kopie op GitHub (${n} ${n === 1 ? 'regel' : 'regels'}, laatst bijgewerkt ${day}) komt overeen met de site.`,
+      ghSame: n => `De kopie op GitHub (${n} ${n === 1 ? 'regel' : 'regels'}) komt overeen met de site.`,
       ghNone: 'Er staat nog geen kopie op GitHub. Die komt er elke nacht.',
       ghDiff: seq => `Let op: de kopie op GitHub wijkt af vanaf regel ${seq}.`,
       ghBehind: n => n === 1 ? 'Eén nieuwere regel staat nog niet op GitHub. Die komt er vannacht bij.' : `${n} nieuwere regels staan nog niet op GitHub. Die komen er vannacht bij.`,
@@ -52,7 +52,7 @@
       loading: 'Vérification du registre…',
       chainOk: n => `La chaîne est intacte : ${n} ${n === 1 ? 'ligne' : 'lignes'}, chaque empreinte correspond à la ligne précédente.`,
       chainBad: seq => `Attention : la chaîne est rompue à partir de la ligne ${seq}.`,
-      ghSame: (n, day) => `La copie sur GitHub (${n} ${n === 1 ? 'ligne' : 'lignes'}, mise à jour le ${day}) correspond au site.`,
+      ghSame: n => `La copie sur GitHub (${n} ${n === 1 ? 'ligne' : 'lignes'}) correspond au site.`,
       ghNone: "Il n'y a pas encore de copie sur GitHub. Elle y est publiée chaque nuit.",
       ghDiff: seq => `Attention : la copie sur GitHub diffère à partir de la ligne ${seq}.`,
       ghBehind: n => n === 1 ? "Une ligne plus récente n'est pas encore sur GitHub. Elle y sera ajoutée cette nuit." : `${n} lignes plus récentes ne sont pas encore sur GitHub. Elles y seront ajoutées cette nuit.`,
@@ -89,7 +89,7 @@
       loading: 'Das Register wird geprüft…',
       chainOk: n => `Die Kette ist intakt: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'}, jeder Fingerabdruck passt zur Zeile davor.`,
       chainBad: seq => `Achtung: Die Kette ist ab Zeile ${seq} unterbrochen.`,
-      ghSame: (n, day) => `Die Kopie auf GitHub (${n} ${n === 1 ? 'Zeile' : 'Zeilen'}, zuletzt aktualisiert am ${day}) stimmt mit der Website überein.`,
+      ghSame: n => `Die Kopie auf GitHub (${n} ${n === 1 ? 'Zeile' : 'Zeilen'}) stimmt mit der Website überein.`,
       ghNone: 'Es gibt noch keine Kopie auf GitHub. Sie wird jede Nacht veröffentlicht.',
       ghDiff: seq => `Achtung: Die Kopie auf GitHub weicht ab Zeile ${seq} ab.`,
       ghBehind: n => n === 1 ? 'Eine neuere Zeile steht noch nicht auf GitHub. Sie kommt heute Nacht dazu.' : `${n} neuere Zeilen stehen noch nicht auf GitHub. Sie kommen heute Nacht dazu.`,
@@ -201,7 +201,7 @@
         const diff = gh.find((g, i) => !live[i] || live[i].hash !== g.hash);
         if (diff) lines.push(T.ghDiff(diff.seq));
         else {
-          lines.push(T.ghSame(gh.length, fmtDay(gh[gh.length - 1].day)));
+          lines.push(T.ghSame(gh.length));
           if (live.length > gh.length) lines.push(T.ghBehind(live.length - gh.length));
         }
       }
