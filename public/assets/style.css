@@ -466,3 +466,5 @@ table.register th, table.register td { text-align: left; padding: 7px 10px; bord
 table.register th { border-bottom: 2px solid var(--black); }
 table.register td.fp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
 table.register tr.gone td { color: var(--muted); }
+.key-save[hidden] { display: none; }
+.key-save .how { display: block; margin-top: 10px; }

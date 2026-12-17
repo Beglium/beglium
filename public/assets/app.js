@@ -287,7 +287,10 @@
     if (!k) return;
     try {
       const r = await fetch(REG_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: me.id, token, key: k.pub }) });
-      if (r.status === 201) localStorage.setItem(KEY_KEY, JSON.stringify({ id: me.id, nr: me.nr, pub: k.pub, priv: k.priv }));
+      if (r.status === 201) {
+        localStorage.setItem(KEY_KEY, JSON.stringify({ id: me.id, nr: me.nr, pub: k.pub, priv: k.priv }));
+        if (window.begliumKeyLink) window.begliumKeyLink();
+      }
       else if (r.status === 409) localStorage.setItem(KEY_KEY, JSON.stringify({ id: me.id, nr: me.nr, elsewhere: true }));
     } catch (e) { /* try again next visit */ }
   }
@@ -748,8 +751,24 @@
     removeBtn.hidden = true;
     msg.after(removeBtn);
     const after = document.getElementById('afterjoin');
+    // "Save your hat key": a separate file with the secret key, never inside the shared image.
+    const keyDl = document.getElementById('key-dl');
+    let keyUrl = null;
+    window.begliumKeyLink = () => {
+      if (!keyDl) return;
+      const k = storedKey();
+      const ok = !!(k && k.priv && k.pub && k.id === meId && people.some(p => p.id === meId));
+      keyDl.parentElement.hidden = !ok;
+      if (!ok) return;
+      if (keyUrl) URL.revokeObjectURL(keyUrl);
+      const file = JSON.stringify({ type: 'beglium-hatkey', v: 1, nr: k.nr, pub: k.pub, priv: k.priv }, null, 1);
+      keyUrl = URL.createObjectURL(new Blob([file], { type: 'application/json' }));
+      keyDl.href = keyUrl;
+      keyDl.download = 'beglium-hat-' + k.nr + '.json';
+    };
     form.syncRemove = () => {
       const has = !!(meId && people.some(p => p.id === meId));
+      window.begliumKeyLink();
       removeBtn.hidden = !has;
       if (after) after.hidden = !has;
       if (has && window.begliumCard) window.begliumCard();
